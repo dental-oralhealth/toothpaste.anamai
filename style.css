@@ -98,6 +98,9 @@ body {
   background: rgba(255,255,255,.25);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255,255,255,.4);
+  position: sticky;
+  top: var(--header-h, 76px);
+  z-index: 90;
 }
 
 .filter-wrap {
@@ -353,6 +356,8 @@ select:focus {
 /* ─── RESPONSIVE ─── */
 @media (max-width: 600px) {
   .grid { grid-template-columns: 1fr; gap: 16px; }
-  .filter-bar { flex-direction: column; align-items: flex-start; }
+  .filter-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 16px; }
+  .filter-wrap { justify-content: space-between; }
+  .select-wrapper { flex: 1; }
   select { min-width: unset; width: 100%; }
 }
