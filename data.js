@@ -1,1035 +1,3320 @@
 // ================================================================
-// ข้อมูลยาสีฟันฟลูออไรด์ ≥1400 ppm ในท้องตลาดประเทศไทย
-// แหล่งข้อมูล: กองทันตสาธารณสุข กรมอนามัย กระทรวงสาธารณสุข
-// ปรับปรุง พ.ศ. 2568 | รวม 74 รายการ
+// ข้อมูลยาสีฟันในท้องตลาดประเทศไทย | กองทันตสาธารณสุข กรมอนามัย
+// ปรับปรุง 29 ธ.ค. 2569 | รวม 291 รายการ
+//
+// ฟิลด์: code (รหัสรูป เช่น Picture24), brand, name (ไม่มีก็ละได้), type, age,
+//        fluoride (ตัวเลข ppm | null = "มี (ไม่ระบุ)" | 0 = "ไม่มี"),
+//        fluorideLabel (ข้อความแสดงผล ถ้าไม่ใช่ "<ตัวเลข> ppm" เช่น "≤ 500 ppm"),
+//        props, image, imageAlt
+// รูปใหม่: images/<code>.PNG  (ตัวพิมพ์ใหญ่ .PNG ตรงกับชื่อไฟล์ใน GitHub)
 // ================================================================
 
 const PRODUCTS = [
-
   {
+    code: "Picture83",
     brand: "ยาสีฟันซิสเท็มมา",
     name: "รุ่น Ultra Care&Protect ไอซี่ มินต์",
-    fluoride: 1500,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก",
-      "ลดการสะสมของแบคทีเรีย"
-    ],
+    fluoride: 1500,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ลดการสะสมของแบคทีเรีย"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture83.png",
     imageAlt: "ยาสีฟันซิสเท็มมา รุ่น Ultra Care&Protect ไอซี่ มินต์"
   },
-
   {
+    code: "Picture84",
     brand: "ยาสีฟันซิสเท็มมา",
     name: "รุ่น Ultra Care&Protect สปริง มินต์",
-    fluoride: 1500,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก",
-      "ลดการสะสมของแบคทีเรีย"
-    ],
+    fluoride: 1500,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ลดการสะสมของแบคทีเรีย"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture84.png",
     imageAlt: "ยาสีฟันซิสเท็มมา รุ่น Ultra Care&Protect สปริง มินต์"
   },
-
   {
+    code: "Picture85",
     brand: "ยาสีฟันซิสเท็มมา",
     name: "รุ่น Ultra Care&Protect เชอร์รี่ บลอสซัม",
-    fluoride: 1500,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก",
-      "ลดการสะสมของแบคทีเรีย"
-    ],
+    fluoride: 1500,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ลดการสะสมของแบคทีเรีย"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture85.png",
     imageAlt: "ยาสีฟันซิสเท็มมา รุ่น Ultra Care&Protect เชอร์รี่ บลอสซัม"
   },
-
   {
+    code: "Picture86",
     brand: "ยาสีฟันซิสเท็มมา",
     name: "รุ่น Ultra Care&Protect แมกซี่ คูล",
-    fluoride: 1500,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก",
-      "ลดการสะสมของแบคทีเรีย"
-    ],
+    fluoride: 1500,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ลดการสะสมของแบคทีเรีย"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture86.png",
     imageAlt: "ยาสีฟันซิสเท็มมา รุ่น Ultra Care&Protect แมกซี่ คูล"
   },
-
   {
+    code: "Picture117",
     brand: "ยาสีฟันซอลส์",
     name: "รุ่น คิง เฮิร์บ",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดการสะสมของแบคทีเรีย",
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1500,
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture117.png",
     imageAlt: "ยาสีฟันซอลส์ รุ่น คิง เฮิร์บ"
   },
-
   {
+    code: "Picture138",
     brand: "ยาสีฟันเดนทิสเต้",
     name: "รุ่น ยาสีฟันแปรงแห้งสำหรับเด็ก กลิ่นมิกซ์ ฟรุต",
-    fluoride: 1500,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "6 ปีขึ้นไป",
-    props: [
-      "ดูแลสุขภาพเหงือก",
-      "ป้องกันฟันผุ",
-      "ไม่มีสาร SLS"
-    ],
+    fluoride: 1500,
+    props: ["ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ", "ไม่มีสาร SLS"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture138.png",
     imageAlt: "ยาสีฟันเดนทิสเต้ รุ่น ยาสีฟันแปรงแห้งสำหรับเด็ก กลิ่นมิกซ์ ฟรุต"
   },
-
   {
+    code: "Picture140",
     brand: "ยาสีฟันเดนทิสเต้",
     name: "รุ่น Anticavity Max Fluoride (สูตรแปรงแห้ง)",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture140.png",
     imageAlt: "ยาสีฟันเดนทิสเต้ รุ่น Anticavity Max Fluoride (สูตรแปรงแห้ง)"
   },
-
   {
+    code: "Picture144",
     brand: "ยาสีฟันเดนทิสเต้",
     name: "รุ่น Ultra Sensitive",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ป้องกันฟันผุ",
-      "ลดการสะสมของแบคทีเรีย",
-      "ลดอาการเสียวฟัน",
-      "ดูแลสุขภาพเหงือก",
-      "ไม่มีสาร SLS"
-    ],
+    fluoride: 1500,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ลดอาการเสียวฟัน", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture144.png",
     imageAlt: "ยาสีฟันเดนทิสเต้ รุ่น Ultra Sensitive"
   },
-
   {
+    code: "Picture161",
     brand: "ยาสีฟันไฮเฮิร์บ",
     name: "รุ่น เดย์ แอนด์ ไนท์ แคร์",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture161.png",
     imageAlt: "ยาสีฟันไฮเฮิร์บ รุ่น เดย์ แอนด์ ไนท์ แคร์"
   },
-
   {
+    code: "Picture162",
     brand: "ยาสีฟันไฮเฮิร์บ",
     name: "รุ่น แอดวานซ์ กัม แคร์",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture162.png",
     imageAlt: "ยาสีฟันไฮเฮิร์บ รุ่น แอดวานซ์ กัม แคร์"
   },
-
   {
+    code: "Picture163",
     brand: "ยาสีฟันไฮเฮิร์บ",
     name: "รุ่น Premium Organic Care",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ลดการสะสมของแบคทีเรีย",
-      "ไม่มีสาร SLS"
-    ],
+    fluoride: 1500,
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture163.png",
     imageAlt: "ยาสีฟันไฮเฮิร์บ รุ่น Premium Organic Care"
   },
-
   {
+    code: "Picture165",
     brand: "ยาสีฟันออรัลเฮิร์บ",
     name: "รุ่น whitening",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดอาการเสียวฟัน",
-      "ป้องกันฟันผุ",
-      "ทำให้ฟันขาว",
-      "ลดการสะสมของแบคทีเรีย"
-    ],
+    fluoride: 1500,
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture165.png",
     imageAlt: "ยาสีฟันออรัลเฮิร์บ รุ่น whitening"
   },
-
   {
+    code: "Picture216",
     brand: "ยาสีฟันกู๊ดเอจ",
     name: "รุ่น Sensitive Shield",
-    fluoride: 1500,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดอาการเสียวฟัน",
-      "ลดการสะสมของแบคทีเรีย",
-      "ป้องกันฟันผุ",
-      "ไม่มีสาร SLS"
-    ],
+    fluoride: 1500,
+    props: ["ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ไม่มีสาร SLS"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture216.png",
     imageAlt: "ยาสีฟันกู๊ดเอจ รุ่น Sensitive Shield"
   },
-
   {
+    code: "Picture217",
     brand: "ยาสีฟันกู๊ดเอจ",
     name: "รุ่น Hyper Salt",
-    fluoride: 1500,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดการสะสมของแบคทีเรีย",
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก",
-      "ไม่มีสาร SLS"
-    ],
+    fluoride: 1500,
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture217.png",
     imageAlt: "ยาสีฟันกู๊ดเอจ รุ่น Hyper Salt"
   },
-
   {
+    code: "Picture218",
     brand: "ยาสีฟันกู๊ดเอจ",
     name: "รุ่น Healthy Life Healthy World",
-    fluoride: 1500,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "เพิ่มความชุ่มชื้นในช่องปาก",
-      "ไม่มีสาร SLS",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["เพิ่มความชุ่มชื้นในช่องปาก", "ไม่มีสาร SLS", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture218.png",
     imageAlt: "ยาสีฟันกู๊ดเอจ รุ่น Healthy Life Healthy World"
   },
-
   {
+    code: "Picture287",
     brand: "ยาสีฟันเดลตาเมท",
     name: "รุ่น Peach Mint",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดอาการเสียวฟัน",
-      "ไม่มีสาร SLS",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ลดอาการเสียวฟัน", "ไม่มีสาร SLS", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture287.png",
     imageAlt: "ยาสีฟันเดลตาเมท รุ่น Peach Mint"
   },
-
   {
+    code: "Picture288",
     brand: "ยาสีฟันเดลตาเมท",
     name: "รุ่น Yusu Mint",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ไม่มีสาร SLS",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ทำให้ฟันขาว", "ไม่มีสาร SLS", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture288.png",
     imageAlt: "ยาสีฟันเดลตาเมท รุ่น Yusu Mint"
   },
-
   {
+    code: "Picture297",
     brand: "ยาสีฟันบูม",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก",
-      "ลดอาการเสียวฟัน",
-      "ลดการสะสมของแบคทีเรีย"
-    ],
+    fluoride: 1500,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture297.png",
     imageAlt: "ยาสีฟันบูม"
   },
-
   {
+    code: "Picture325",
     brand: "ยาสีฟันออเดอร์สมาย",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture325.png",
     imageAlt: "ยาสีฟันออเดอร์สมาย"
   },
-
   {
+    code: "Picture360",
     brand: "ยาสีฟันSis' s นมแพะ",
-    fluoride: 1500,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture360.png",
     imageAlt: "ยาสีฟันSis' s นมแพะ"
   },
-
   {
+    code: "Picture366",
     brand: "ยาสีฟันขิง ขิง",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture366.png",
     imageAlt: "ยาสีฟันขิง ขิง"
   },
-
   {
+    code: "Picture374",
     brand: "ยาสีฟันไวซรอย",
     name: "รุ่น Advanced Probiotic",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดอาการเสียวฟัน",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture374.png",
     imageAlt: "ยาสีฟันไวซรอย รุ่น Advanced Probiotic"
   },
-
   {
+    code: "Picture380",
     brand: "ยาสีฟันKindee",
     name: "รุ่น Organic Fluoride 1500 ppm (Strawberry) Anti Plaque",
-    fluoride: 1500,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "6 ปีขึ้นไป",
-    props: [
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1500,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture380.png",
     imageAlt: "ยาสีฟันKindee รุ่น Organic Fluoride 1500 ppm (Strawberry) Anti Plaque"
   },
-
   {
+    code: "Picture381",
     brand: "ยาสีฟันKindee",
     name: "รุ่น Organic Fluoride 1500 ppm (Watermelon) Anti Plaque",
-    fluoride: 1500,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "6 ปีขึ้นไป",
-    props: [
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1500,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture381.png",
     imageAlt: "ยาสีฟันKindee รุ่น Organic Fluoride 1500 ppm (Watermelon) Anti Plaque"
   },
-
   {
+    code: "Picture391",
     brand: "ยาสีฟันยินตัน ออริจินัล",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟัันผุ",
-      "ลดอาการเสียวฟัน",
-      "ดูแลสุขภาพเหงือก",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture391.png",
     imageAlt: "ยาสีฟันยินตัน ออริจินัล"
   },
-
   {
+    code: "Picture392",
     brand: "ยาสีฟันยินตัน สเปียร์มินต์",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟัันผุ",
-      "ลดอาการเสียวฟัน",
-      "ดูแลสุขภาพเหงือก",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture392.png",
     imageAlt: "ยาสีฟันยินตัน สเปียร์มินต์"
   },
-
   {
+    code: "Picture396",
     brand: "ยาสีฟันซอลล์ เสน่ห์",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1500,
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture396.png",
     imageAlt: "ยาสีฟันซอลล์ เสน่ห์"
   },
-
   {
+    code: "Picture404",
     brand: "ยาสีฟันแฮร์วอล",
     name: "รุ่น Whitening Plus",
-    fluoride: 1500,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture404.png",
     imageAlt: "ยาสีฟันแฮร์วอล รุ่น Whitening Plus"
   },
-
   {
+    code: "Picture413",
     brand: "ยาสีฟันด็อกเตอร์ เจ",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ป้องกันฟันผุ",
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1500,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture413.png",
     imageAlt: "ยาสีฟันด็อกเตอร์ เจ"
   },
-
   {
+    code: "Picture422",
     brand: "ยาสีฟันเอ็มเดนท์",
-    fluoride: 1500,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture422.png",
     imageAlt: "ยาสีฟันเอ็มเดนท์"
   },
-
   {
+    code: "Picture426",
     brand: "ยาสีฟันสมุนไพร Tenplus",
     name: "รุ่น ฟลูออไรด์",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture426.png",
     imageAlt: "ยาสีฟันสมุนไพร Tenplus รุ่น ฟลูออไรด์"
   },
-
   {
+    code: "Picture443",
     brand: "ยาสีฟันอรุณ (Arunn)",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดการสะสมของแบคทีเรีย",
-      "ลดอาการเสียวฟัน",
-      "ป้องกันฟันผุ",
-      "ไม่มีสาร SLS"
-    ],
+    fluoride: 1500,
+    props: ["ลดการสะสมของแบคทีเรีย", "ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ไม่มีสาร SLS"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture443.png",
     imageAlt: "ยาสีฟันอรุณ (Arunn)"
   },
-
   {
+    code: "Picture444",
     brand: "ยาสีฟันสมุนไพรAuraklin plus white",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ลดการสะสมของแบคทีเรีย",
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1500,
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture444.png",
     imageAlt: "ยาสีฟันสมุนไพรAuraklin plus white"
   },
-
   {
+    code: "Picture448",
     brand: "ยาสีฟัน Ko Rich รุ่น Fluoride 1500 ppm",
-    fluoride: 1500,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ดูแลสุขภาพเหงือก",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture448.png",
     imageAlt: "ยาสีฟัน Ko Rich รุ่น Fluoride 1500 ppm"
   },
-
   {
+    code: "Picture451",
     brand: "ยาสีฟัน Sparkle",
     name: "รุ่น instant white",
-    fluoride: 1500,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1500,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture451.png",
     imageAlt: "ยาสีฟัน Sparkle รุ่น instant white"
   },
-
   {
+    code: "Picture361",
     brand: "ยาสีฟันเวลเดนท์",
     name: "รุ่น Extreme Awake",
-    fluoride: 1499,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก",
-      "ลดการสะสมของแบคทีเรีย"
-    ],
+    fluoride: 1499,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ลดการสะสมของแบคทีเรีย"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture361.png",
     imageAlt: "ยาสีฟันเวลเดนท์ รุ่น Extreme Awake"
   },
-
   {
+    code: "Picture415",
     brand: "ยาสีฟันคูฬเดนท์ (CUDent) สูตร Cooling Peppermint",
-    fluoride: 1498,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ไม่มีสาร SLS"
-    ],
+    fluoride: 1498,
+    props: ["ป้องกันฟันผุ", "ไม่มีสาร SLS"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture415.png",
     imageAlt: "ยาสีฟันคูฬเดนท์ (CUDent) สูตร Cooling Peppermint"
   },
-
   {
+    code: "Picture177",
     brand: "ยาสีฟันกิฟฟารีน",
     name: "รุ่น ELDERLY NATURE CARE",
-    fluoride: 1492,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ผู้สูงอายุ",
-    props: [
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1492,
+    props: ["ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture177.png",
     imageAlt: "ยาสีฟันกิฟฟารีน รุ่น ELDERLY NATURE CARE"
   },
-
   {
+    code: "Picture178",
     brand: "ยาสีฟันกิฟฟารีน",
     name: "รุ่น HEMP SEED OIL",
-    fluoride: 1492,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1492,
+    props: ["ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture178.png",
     imageAlt: "ยาสีฟันกิฟฟารีน รุ่น HEMP SEED OIL"
   },
-
   {
+    code: "Picture219",
     brand: "ยาสีฟันด็อกเตอร์พงศ์",
     name: "รุ่น 9X HERBAL PLUS FLUORIDE",
-    fluoride: 1490,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ลดการสะสมของแบคทีเรีย",
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก",
-      "ไม่มีสาร SLS"
-    ],
+    fluoride: 1490,
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture219.png",
     imageAlt: "ยาสีฟันด็อกเตอร์พงศ์ รุ่น 9X HERBAL PLUS FLUORIDE"
   },
-
   {
+    code: "Picture220",
     brand: "ยาสีฟันด็อกเตอร์พงศ์",
     name: "รุ่น G.U.M.X. PROPOLIS PLUS FLUORIDE",
-    fluoride: 1490,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดการสะสมของแบคทีเรีย",
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก",
-      "ไม่มีสาร SLS"
-    ],
+    fluoride: 1490,
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture220.png",
     imageAlt: "ยาสีฟันด็อกเตอร์พงศ์ รุ่น G.U.M.X. PROPOLIS PLUS FLUORIDE"
   },
-
   {
+    code: "Picture221",
     brand: "ยาสีฟันด็อกเตอร์พงศ์",
     name: "รุ่น ZURFACEX HYPERSENSITIVE CARE FLUORIDE",
-    fluoride: 1490,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดอาการเสียวฟัน",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1490,
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture221.png",
     imageAlt: "ยาสีฟันด็อกเตอร์พงศ์ รุ่น ZURFACEX HYPERSENSITIVE CARE FLUORIDE"
   },
-
   {
+    code: "Picture222",
     brand: "ยาสีฟันด็อกเตอร์พงศ์",
     name: "รุ่น BREATHX FLUORIDE",
-    fluoride: 1490,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดการสะสมของแบคทีเรีย",
-      "ป้องกันฟันผุ",
-      "ไม่มีสาร SLS"
-    ],
+    fluoride: 1490,
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ไม่มีสาร SLS"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture222.png",
     imageAlt: "ยาสีฟันด็อกเตอร์พงศ์ รุ่น BREATHX FLUORIDE"
   },
-
   {
+    code: "Picture46",
     brand: "ยาสีฟันฟลูโอคารีล",
     name: "รุ่น ออริจินัล",
-    fluoride: 1480,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1480,
+    props: ["ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture46.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล รุ่น ออริจินัล"
   },
-
   {
+    code: "Picture48",
     brand: "ยาสีฟันฟลูโอคารีล",
     name: "รุ่น ไวท์ เอ็กซ์เพิร์ท",
-    fluoride: 1480,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1480,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture48.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล รุ่น ไวท์ เอ็กซ์เพิร์ท"
   },
-
   {
+    code: "Picture61",
     brand: "ยาสีฟันฟลูโอคารีล",
     name: "รุ่น ออร์โธ มายด์ แอนด์ แคร์",
-    fluoride: 1480,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก",
-      "ลดอาการเสียวฟัน",
-      "ไม่มีสาร SLS"
-    ],
+    fluoride: 1480,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ลดอาการเสียวฟัน", "ไม่มีสาร SLS"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture61.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล รุ่น ออร์โธ มายด์ แอนด์ แคร์"
   },
-
   {
+    code: "Picture62",
     brand: "ยาสีฟันฟลูโอคารีล",
     name: "รุ่น ออร์โธ แอคทีฟ",
-    fluoride: 1480,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1480,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture62.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล รุ่น ออร์โธ แอคทีฟ"
   },
-
   {
+    code: "Picture47",
     brand: "ยาสีฟันฟลูโอคารีล",
     name: "รุ่น กรีนที เบร็ธ เอ็กซ์เพิร์ท",
-    fluoride: 1460,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดการสะสมของแบคทีเรีย",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1460,
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture47.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล รุ่น กรีนที เบร็ธ เอ็กซ์เพิร์ท"
   },
-
   {
+    code: "Picture58",
     brand: "ยาสีฟันฟลูโอคารีล",
     name: "รุ่น 40พลัส เฮอร์เบิลกัมแคร์",
-    fluoride: 1460,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก",
-      "ลดอาการเสียวฟัน"
-    ],
+    fluoride: 1460,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ลดอาการเสียวฟัน"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture58.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล รุ่น 40พลัส เฮอร์เบิลกัมแคร์"
   },
-
   {
+    code: "Picture59",
     brand: "ยาสีฟันฟลูโอคารีล",
     name: "รุ่น 40พลัส เนเจอร์แคร์",
-    fluoride: 1460,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "อายุ 40 ปีขึ้นไป",
-    props: [
-      "ทำให้ฟันขาว",
-      "ลดอาการเสียวฟัน",
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1460,
+    props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture59.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล รุ่น 40พลัส เนเจอร์แคร์"
   },
-
   {
+    code: "Picture19",
     brand: "ยาสีฟันคอลเกต",
     name: "รุ่น ปัญจเวทสมุนไพร ดีท็อกซ์",
-    fluoride: 1450,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1450,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture19.png",
     imageAlt: "ยาสีฟันคอลเกต รุ่น ปัญจเวทสมุนไพร ดีท็อกซ์"
   },
-
   {
+    code: "Picture20",
     brand: "ยาสีฟันคอลเกต",
     name: "รุ่น ดีท็อกซ์ เซสตี้ ยูซุ",
-    fluoride: 1450,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1450,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture20.png",
     imageAlt: "ยาสีฟันคอลเกต รุ่น ดีท็อกซ์ เซสตี้ ยูซุ"
   },
-
   {
+    code: "Picture23",
     brand: "ยาสีฟันคอลเกต",
     name: "รุ่น สดชื่นเย็นซ่า",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1450,
+    props: ["ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture23.png",
     imageAlt: "ยาสีฟันคอลเกต รุ่น สดชื่นเย็นซ่า"
   },
-
   {
+    code: "Picture24",
     brand: "ยาสีฟันคอลเกต",
     name: "รุ่น รสยอดนิยม",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1450,
+    props: ["ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture24.png",
     imageAlt: "ยาสีฟันคอลเกต รุ่น รสยอดนิยม"
   },
-
   {
+    code: "Picture27",
     brand: "ยาสีฟันคอลเกต",
     name: "รุ่น คอนฟิเดนท์ สมายล์ BT21",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ยาสีฟันสำหรับผู้ใหญ่",
-    props: [
-      "เพิ่มความสดชื่นมั่นใจ",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1450,
+    props: ["เพิ่มความสดชื่นมั่นใจ", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture27.png",
     imageAlt: "ยาสีฟันคอลเกต รุ่น คอนฟิเดนท์ สมายล์ BT21"
   },
-
   {
+    code: "Picture36",
     brand: "ยาสีฟันคอลเกต",
     name: "รุ่น โททอล ชาร์โคล ดีพ คลีน",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ป้องกันฟันผุ",
-      "ลดอาการเสียวฟัน",
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1450,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture36.png",
     imageAlt: "ยาสีฟันคอลเกต รุ่น โททอล ชาร์โคล ดีพ คลีน"
   },
-
   {
+    code: "Picture37",
     brand: "ยาสีฟันคอลเกต",
     name: "รุ่น โททอล ไวท์เทนนิ่ง",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ป้องกันฟันผุ",
-      "ลดอาการเสียวฟัน",
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1450,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture37.png",
     imageAlt: "ยาสีฟันคอลเกต รุ่น โททอล ไวท์เทนนิ่ง"
   },
-
   {
+    code: "Picture38",
     brand: "ยาสีฟันคอลเกต",
     name: "รุ่น โททอล โปรเฟสชั่นแนล คลีน เจล",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ป้องกันฟันผุ",
-      "ลดอาการเสียวฟัน",
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1450,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture38.png",
     imageAlt: "ยาสีฟันคอลเกต รุ่น โททอล โปรเฟสชั่นแนล คลีน เจล"
   },
-
   {
+    code: "Picture39",
     brand: "ยาสีฟันคอลเกต",
     name: "รุ่น โททอล โปรเฟสชั่นแนล คลีน ครีม",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ป้องกันฟันผุ",
-      "ลดการเสียวฟัน",
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1450,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture39.png",
     imageAlt: "ยาสีฟันคอลเกต รุ่น โททอล โปรเฟสชั่นแนล คลีน ครีม"
   },
-
   {
+    code: "Picture40",
     brand: "ยาสีฟันคอลเกต",
     name: "รุ่น โททอล แอดวานส์ เฟรช",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ลดอาการเสียวฟัน",
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1450,
+    props: ["ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture40.png",
     imageAlt: "ยาสีฟันคอลเกต รุ่น โททอล แอดวานส์ เฟรช"
   },
-
   {
+    code: "Picture42",
     brand: "ยาสีฟันคอลเกต",
     name: "รุ่น โททอล เซนซิทีวิตี้ กัม เฮลต์",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดการสะสมของแบคทีเรีย",
-      "ป้องกันฟันผุ",
-      "ลดอาการเสียวฟัน",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1450,
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture42.png",
     imageAlt: "ยาสีฟันคอลเกต รุ่น โททอล เซนซิทีวิตี้ กัม เฮลต์"
   },
-
   {
+    code: "Picture44",
     brand: "ยาสีฟันใกล้ชิด",
     name: "รุ่น ดีพ แอคชั่น เรดฮอต",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1450,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture44.png",
     imageAlt: "ยาสีฟันใกล้ชิด รุ่น ดีพ แอคชั่น เรดฮอต"
   },
-
   {
+    code: "Picture56",
     brand: "ยาสีฟันฟลูโอคารีล",
     name: "รุ่น 40พลัส เซนซิทีฟ",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก",
-      "ลดอาการเสียวฟัน"
-    ],
+    fluoride: 1450,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ลดอาการเสียวฟัน"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture56.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล รุ่น 40พลัส เซนซิทีฟ"
   },
-
   {
+    code: "Picture57",
     brand: "ยาสีฟันฟลูโอคารีล",
     name: "รุ่น 40พลัส ไวท์เทนนิ่ง",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ทำให้ฟันขาว",
-      "ดูแลสุขภาพเหงือก",
-      "ลดอาการเสียวฟัน"
-    ],
+    fluoride: 1450,
+    props: ["ป้องกันฟันผุ", "ทำให้ฟันขาว", "ดูแลสุขภาพเหงือก", "ลดอาการเสียวฟัน"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture57.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล รุ่น 40พลัส ไวท์เทนนิ่ง"
   },
-
   {
+    code: "Picture123",
     brand: "ยาสีฟันเซ็นโซดายน์",
     name: "รุ่น เฮอร์เบิล มัลติ แคร์",
-    fluoride: 1450,
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดอาการเสียวฟัน",
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1450,
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture123.png",
     imageAlt: "ยาสีฟันเซ็นโซดายน์ รุ่น เฮอร์เบิล มัลติ แคร์"
   },
-
   {
+    code: "Picture128",
     brand: "ยาสีฟันเซ็นโซดายน์",
     name: "รุ่น เซ็นซิทิวิตี้ & กัม",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดอาการเสียวฟัน",
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1450,
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture128.png",
     imageAlt: "ยาสีฟันเซ็นโซดายน์ รุ่น เซ็นซิทิวิตี้ & กัม"
   },
-
   {
+    code: "Picture130",
     brand: "ยาสีฟันเซ็นโซดายน์",
     name: "รุ่น คอมพลีท โพรเทคชั่น พลัส",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาวขึ้น",
-      "ลดอาการเสียวฟัน",
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1450,
+    props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture130.png",
     imageAlt: "ยาสีฟันเซ็นโซดายน์ รุ่น คอมพลีท โพรเทคชั่น พลัส"
   },
-
   {
+    code: "Picture231",
     brand: "ยาสีฟันออรัลบี",
     name: "รุ่น Gum and Enamel  (สูตรป้องกันฟันผุ)",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก"
-    ],
+    fluoride: 1450,
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture231.png",
     imageAlt: "ยาสีฟันออรัลบี รุ่น Gum and Enamel  (สูตรป้องกันฟันผุ)"
   },
-
   {
+    code: "Picture232",
     brand: "ยาสีฟันออรัลบี",
     name: "รุ่น Gum and Enamel (สูตรสะอาดสดชื่น)",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1450,
+    props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture232.png",
     imageAlt: "ยาสีฟันออรัลบี รุ่น Gum and Enamel (สูตรสะอาดสดชื่น)"
   },
-
   {
+    code: "Picture233",
     brand: "ยาสีฟันออรัลบี",
     name: "รุ่น Gum and Enamel (สูตรฟันขาว)",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ลดการสะสมของแบคทีเรีย",
-      "ดูแลสุขภาพเหงือก",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1450,
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture233.png",
     imageAlt: "ยาสีฟันออรัลบี รุ่น Gum and Enamel (สูตรฟันขาว)"
   },
-
   {
+    code: "Picture235",
     brand: "ยาสีฟันออรัลบี",
     name: "รุ่น 3D White Fast White (Fortifying Mineral)",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1450,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture235.png",
     imageAlt: "ยาสีฟันออรัลบี รุ่น 3D White Fast White (Fortifying Mineral)"
   },
-
   {
+    code: "Picture435",
     brand: "ยาสีฟัน CURAPROX",
     name: "รุ่น enzycal 1450",
-    fluoride: 1450,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ลดอาการเสียวฟัน",
-      "ลดการสะสมของแบคทีเรีย",
-      "ไม่มีสาร SLS"
-    ],
+    fluoride: 1450,
+    props: ["ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture435.png",
     imageAlt: "ยาสีฟัน CURAPROX รุ่น enzycal 1450"
   },
-
   {
+    code: "Picture108",
     brand: "ยาสีฟันพาโรดอนแทกซ์",
     name: "รุ่น ฟลูออไรด์",
-    fluoride: 1400,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ป้องกันฟันผุ",
-      "ดูแลสุขภาพเหงือก",
-      "ลดการสะสมของแบคทีเรีย"
-    ],
+    fluoride: 1400,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ลดการสะสมของแบคทีเรีย"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture108.png",
     imageAlt: "ยาสีฟันพาโรดอนแทกซ์ รุ่น  ฟลูออไรด์"
   },
-
   {
+    code: "Picture109",
     brand: "ยาสีฟันพาโรดอนแทกซ์",
     name: "รุ่น คอมพลีท โพรเทคชั่น",
-    fluoride: 1400,
+    type: "ยาสีฟันผสมฟลูออไรด์",
     age: "ไม่ระบุ",
-    props: [
-      "ทำให้ฟันขาว",
-      "ดูแลสุขภาพเหงือก",
-      "ป้องกันฟันผุ"
-    ],
+    fluoride: 1400,
+    props: ["ทำให้ฟันขาว", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
     image: "https://raw.githubusercontent.com/dental-anamai/toothpaste-anamai/e216355abfa785c574b00a9555cdc9802969e938/public/toothpaste-images/Picture109.png",
     imageAlt: "ยาสีฟันพาโรดอนแทกซ์ รุ่น คอมพลีท โพรเทคชั่น"
+  },
+  {
+    code: "Picture1",
+    brand: "ยาสีฟันคอลเกต",
+    name: "บาร์บี้และแบทแมน",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "2-6 ปี",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture1.PNG",
+    imageAlt: "ยาสีฟันคอลเกต บาร์บี้และแบทแมน"
+  },
+  {
+    code: "Picture3",
+    brand: "ยาสีฟันคอลเกต",
+    name: "มินเนี่ยน กลิ่นสตอเบอรี่",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "2 ปีขึ้นไป",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture3.PNG",
+    imageAlt: "ยาสีฟันคอลเกต มินเนี่ยน กลิ่นสตอเบอรี่"
+  },
+  {
+    code: "Picture4",
+    brand: "ยาสีฟันคอลเกต",
+    name: "มินเนี่ยน กลิ่นมายด์มิ้นท์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "6 ปีขึ้นไป",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture4.PNG",
+    imageAlt: "ยาสีฟันคอลเกต มินเนี่ยน กลิ่นมายด์มิ้นท์"
+  },
+  {
+    code: "Picture5",
+    brand: "ยาสีฟันคอลเกต",
+    name: "เกลือ ถ่านชาร์โคล",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture5.PNG",
+    imageAlt: "ยาสีฟันคอลเกต เกลือ ถ่านชาร์โคล"
+  },
+  {
+    code: "Picture6",
+    brand: "ยาสีฟันคอลเกต",
+    name: "เกลือ สมุนไพร",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture6.PNG",
+    imageAlt: "ยาสีฟันคอลเกต เกลือ สมุนไพร"
+  },
+  {
+    code: "Picture7",
+    brand: "ยาสีฟันคอลเกต",
+    name: "เกลือหิมาลายัน",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture7.PNG",
+    imageAlt: "ยาสีฟันคอลเกต เกลือหิมาลายัน"
+  },
+  {
+    code: "Picture8",
+    brand: "ยาสีฟันคอลเกต",
+    name: "เกลือ เอ๊กซ์ตร้า เฟรช",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture8.PNG",
+    imageAlt: "ยาสีฟันคอลเกต เกลือ เอ๊กซ์ตร้า เฟรช"
+  },
+  {
+    code: "Picture9",
+    brand: "ยาสีฟันคอลเกต",
+    name: "เกลือ ไวท์เทนนิ่ง",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture9.PNG",
+    imageAlt: "ยาสีฟันคอลเกต เกลือ ไวท์เทนนิ่ง"
+  },
+  {
+    code: "Picture13",
+    brand: "ยาสีฟันคอลเกต",
+    name: "แมกซ์เฟรช สูตรมินท์ เย็นซ่า",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture13.PNG",
+    imageAlt: "ยาสีฟันคอลเกต แมกซ์เฟรช สูตรมินท์ เย็นซ่า"
+  },
+  {
+    code: "Picture14",
+    brand: "ยาสีฟันคอลเกต",
+    name: "แมกซ์เฟรช สูตรเปเปอร์มินท์ ไอซ์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture14.PNG",
+    imageAlt: "ยาสีฟันคอลเกต แมกซ์เฟรช สูตรเปเปอร์มินท์ ไอซ์"
+  },
+  {
+    code: "Picture15",
+    brand: "ยาสีฟันคอลเกต",
+    name: "เซนซิทีฟ โปรรีลีฟ ไวท์เทนนิ่ง",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ทำให้ฟันขาว"],
+    image: "images/Picture15.PNG",
+    imageAlt: "ยาสีฟันคอลเกต เซนซิทีฟ โปรรีลีฟ ไวท์เทนนิ่ง"
+  },
+  {
+    code: "Picture16",
+    brand: "ยาสีฟันคอลเกต",
+    name: "เซนซิทีฟ โปรรีลีฟ ออริจินัล",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน"],
+    image: "images/Picture16.PNG",
+    imageAlt: "ยาสีฟันคอลเกต เซนซิทีฟ โปรรีลีฟ ออริจินัล"
+  },
+  {
+    code: "Picture17",
+    brand: "ยาสีฟันคอลเกต",
+    name: "เซนซิทีฟ โปรรีลีฟ คอมพลีท โปรเทคชั่น",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture17.PNG",
+    imageAlt: "ยาสีฟันคอลเกต เซนซิทีฟ โปรรีลีฟ คอมพลีท โปรเทคชั่น"
+  },
+  {
+    code: "Picture18",
+    brand: "ยาสีฟันคอลเกต",
+    name: "เนเชอร์รัลส์ ปัญจเวท",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture18.PNG",
+    imageAlt: "ยาสีฟันคอลเกต เนเชอร์รัลส์ ปัญจเวท"
+  },
+  {
+    code: "Picture21",
+    brand: "ยาสีฟันคอลเกต",
+    name: "สมุนไพร ดีท็อกซ์ สูตรเข้มข้น รส โอเรียนทัล มิ้นท์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย"],
+    image: "images/Picture21.PNG",
+    imageAlt: "ยาสีฟันคอลเกต สมุนไพร ดีท็อกซ์ สูตรเข้มข้น รส โอเรียนทัล มิ้นท์"
+  },
+  {
+    code: "Picture22",
+    brand: "ยาสีฟันคอลเกต",
+    name: "สมุนไพร ดีท็อกซ์ สูตรเข้มข้น รสซิตรัส มิ้นท์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย"],
+    image: "images/Picture22.PNG",
+    imageAlt: "ยาสีฟันคอลเกต สมุนไพร ดีท็อกซ์ สูตรเข้มข้น รสซิตรัส มิ้นท์"
+  },
+  {
+    code: "Picture25",
+    brand: "ยาสีฟันคอลเกต",
+    name: "ริ้วใสเย็นสดชื่น",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture25.PNG",
+    imageAlt: "ยาสีฟันคอลเกต ริ้วใสเย็นสดชื่น"
+  },
+  {
+    code: "Picture26",
+    brand: "ยาสีฟันคอลเกต",
+    name: "ชาร์โคล คลีน",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ดูแลสุขภาพเหงือก"],
+    image: "images/Picture26.PNG",
+    imageAlt: "ยาสีฟันคอลเกต ชาร์โคล คลีน"
+  },
+  {
+    code: "Picture28",
+    brand: "ยาสีฟันคอลเกต",
+    name: "อ๊อพติค ไวท์ โอทู พีช ออสแมนตัส",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture28.PNG",
+    imageAlt: "ยาสีฟันคอลเกต อ๊อพติค ไวท์ โอทู พีช ออสแมนตัส"
+  },
+  {
+    code: "Picture29",
+    brand: "ยาสีฟันคอลเกต",
+    name: "อ๊อพติค ไวท์ โอทู อะโรมาติก เมนทอล",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture29.PNG",
+    imageAlt: "ยาสีฟันคอลเกต อ๊อพติค ไวท์ โอทู อะโรมาติก เมนทอล"
+  },
+  {
+    code: "Picture30",
+    brand: "ยาสีฟันคอลเกต",
+    name: "แอดวานส์ ไวท์เทนนิ่ง",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture30.PNG",
+    imageAlt: "ยาสีฟันคอลเกต แอดวานส์ ไวท์เทนนิ่ง"
+  },
+  {
+    code: "Picture32",
+    brand: "ยาสีฟันคอลเกต",
+    name: "อ๊อพติค ไวท์ โวลคานิค มิเนอรัล",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture32.PNG",
+    imageAlt: "ยาสีฟันคอลเกต อ๊อพติค ไวท์ โวลคานิค มิเนอรัล"
+  },
+  {
+    code: "Picture33",
+    brand: "ยาสีฟันคอลเกต",
+    name: "อ๊อพติค ไวท์ เอ็กซ์โฟลิเอตติ้ง มิเนอรัล",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture33.PNG",
+    imageAlt: "ยาสีฟันคอลเกต อ๊อพติค ไวท์ เอ็กซ์โฟลิเอตติ้ง มิเนอรัล"
+  },
+  {
+    code: "Picture34",
+    brand: "ยาสีฟันคอลเกต",
+    name: "อ๊อพติค ไวท์ เอนไซม์ พลัส มิเนอรัล",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture34.PNG",
+    imageAlt: "ยาสีฟันคอลเกต อ๊อพติค ไวท์ เอนไซม์ พลัส มิเนอรัล"
+  },
+  {
+    code: "Picture35",
+    brand: "ยาสีฟันคอลเกต",
+    name: "อ๊อพติค ไวท์ เพอร์เพิล",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture35.PNG",
+    imageAlt: "ยาสีฟันคอลเกต อ๊อพติค ไวท์ เพอร์เพิล"
+  },
+  {
+    code: "Picture41",
+    brand: "ยาสีฟันคอลเกต",
+    name: "โททอล พลัค รีลีส",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture41.PNG",
+    imageAlt: "ยาสีฟันคอลเกต โททอล พลัค รีลีส"
+  },
+  {
+    code: "Picture43",
+    brand: "ยาสีฟันใกล้ชิด",
+    name: "ดีพ แอคชั่น กลิ่นเมนทอลเฟรช",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture43.PNG",
+    imageAlt: "ยาสีฟันใกล้ชิด ดีพ แอคชั่น กลิ่นเมนทอลเฟรช"
+  },
+  {
+    code: "Picture45",
+    brand: "ยาสีฟันใกล้ชิด",
+    name: "ไวท์นาว",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture45.PNG",
+    imageAlt: "ยาสีฟันใกล้ชิด ไวท์นาว"
+  },
+  {
+    code: "Picture49",
+    brand: "ยาสีฟันฟลูโอคารีล",
+    name: "เกิร์ล รสสตรอเบอร์รี่ มิ้ลค์ ทีธ",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "สำหรับช่วงฟันน้ำนม",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture49.PNG",
+    imageAlt: "ยาสีฟันฟลูโอคารีล เกิร์ล รสสตรอเบอร์รี่ มิ้ลค์ ทีธ"
+  },
+  {
+    code: "Picture50",
+    brand: "ยาสีฟันฟลูโอคารีล",
+    name: "เดลิ ฟรุ๊ตตี้ มิ้ลค์ ทีธ",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "2-6 ปี",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture50.PNG",
+    imageAlt: "ยาสีฟันฟลูโอคารีล เดลิ ฟรุ๊ตตี้ มิ้ลค์ ทีธ"
+  },
+  {
+    code: "Picture51",
+    brand: "ยาสีฟันฟลูโอคารีล",
+    name: "เกิร์ล รสสตรอเบอร์รี่ บิ๊กทีธ",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "6-9 ปี",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture51.PNG",
+    imageAlt: "ยาสีฟันฟลูโอคารีล เกิร์ล รสสตรอเบอร์รี่ บิ๊กทีธ"
+  },
+  {
+    code: "Picture52",
+    brand: "ยาสีฟันฟลูโอคารีล",
+    name: "บอย 2-6 ปี เรด รสสตรอเบอร์รี่",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "2-6 ปี",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture52.PNG",
+    imageAlt: "ยาสีฟันฟลูโอคารีล บอย 2-6 ปี เรด รสสตรอเบอร์รี่"
+  },
+  {
+    code: "Picture53",
+    brand: "ยาสีฟันฟลูโอคารีล",
+    name: "บอย 2-6 ปี ออเร้นจ์ รสส้ม",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "2-6 ปี",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture53.PNG",
+    imageAlt: "ยาสีฟันฟลูโอคารีล บอย 2-6 ปี ออเร้นจ์ รสส้ม"
+  },
+  {
+    code: "Picture54",
+    brand: "ยาสีฟันฟลูโอคารีล",
+    name: "บอย 6 ปี+ เรด รสสตรอเบอร์รี่",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "6 ปีขึ้นไป",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture54.PNG",
+    imageAlt: "ยาสีฟันฟลูโอคารีล บอย 6 ปี+ เรด รสสตรอเบอร์รี่"
+  },
+  {
+    code: "Picture55",
+    brand: "ยาสีฟันฟลูโอคารีล",
+    name: "คิดส์ กลิ่นสตรอเบอร์รี่",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "2-6 ปี",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture55.PNG",
+    imageAlt: "ยาสีฟันฟลูโอคารีล คิดส์ กลิ่นสตรอเบอร์รี่"
+  },
+  {
+    code: "Picture63",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "จอลลี่ จูเนียร์ คิดส์ (วนิลา)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "2-6 ปี",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย"],
+    image: "images/Picture63.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ จอลลี่ จูเนียร์ คิดส์ (วนิลา)"
+  },
+  {
+    code: "Picture64",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "จอลลี่ จูเนียร์ คิดส์ (รสสตรอว์เบอร์รี่)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "2-6 ปี",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย"],
+    image: "images/Picture64.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ จอลลี่ จูเนียร์ คิดส์ (รสสตรอว์เบอร์รี่)"
+  },
+  {
+    code: "Picture65",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "จอลลี่ จูเนียร์ คิดส์ (รสสตรอว์เบอร์รี่)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "6-12 ปี",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย"],
+    image: "images/Picture65.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ จอลลี่ จูเนียร์ คิดส์ (รสสตรอว์เบอร์รี่)"
+  },
+  {
+    code: "Picture66",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "ดับเบิ้ล แอ็คชั่น",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture66.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ ดับเบิ้ล แอ็คชั่น"
+  },
+  {
+    code: "Picture67",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "ดับเบิ้ล แอ็คชั่น เอนนาเมล โพรเทค",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture67.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ ดับเบิ้ล แอ็คชั่น เอนนาเมล โพรเทค"
+  },
+  {
+    code: "Picture68",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "ดับเบิ้ล แอ็คชั่นมัลติแคร์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture68.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ ดับเบิ้ล แอ็คชั่นมัลติแคร์"
+  },
+  {
+    code: "Picture69",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "ดับเบิ้ล แอ็คชั่น เฟรชโพรเทค",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
+    image: "images/Picture69.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ ดับเบิ้ล แอ็คชั่น เฟรชโพรเทค"
+  },
+  {
+    code: "Picture70",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "เกลือ สมุนไพรโพรเทค",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture70.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ เกลือ สมุนไพรโพรเทค"
+  },
+  {
+    code: "Picture71",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "เกลือ เฟรช",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture71.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ เกลือ เฟรช"
+  },
+  {
+    code: "Picture72",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "เกลือ ถ่านชาร์โคลไวท์เทนนิ่ง",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture72.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ เกลือ ถ่านชาร์โคลไวท์เทนนิ่ง"
+  },
+  {
+    code: "Picture73",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "ทีแคร์ กรีน ที",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture73.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ ทีแคร์ กรีน ที"
+  },
+  {
+    code: "Picture74",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "ทีแคร์ กรีน ที มินต์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture74.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ ทีแคร์ กรีน ที มินต์"
+  },
+  {
+    code: "Picture75",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "ออลล์ ชาย ไวท์ เอนไซม์ (เฟรช มินต์)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture75.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ ออลล์ ชาย ไวท์ เอนไซม์ (เฟรช มินต์)"
+  },
+  {
+    code: "Picture76",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "ออลล์ ชาย ไวท์ เอนไซม์ (ฟลอรัล เฟรช)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture76.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ ออลล์ ชาย ไวท์ เอนไซม์ (ฟลอรัล เฟรช)"
+  },
+  {
+    code: "Picture77",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "เฟรช แอนด์ ไบรท์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture77.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ เฟรช แอนด์ ไบรท์"
+  },
+  {
+    code: "Picture78",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "ออลล์ ชายนี่ไวท์ ชาร์โคล คลีน",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture78.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ ออลล์ ชายนี่ไวท์ ชาร์โคล คลีน"
+  },
+  {
+    code: "Picture79",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "ออลล์ ชายนี่ ไวท์ เลมอน มินต์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture79.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ ออลล์ ชายนี่ ไวท์ เลมอน มินต์"
+  },
+  {
+    code: "Picture80",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "ออลล์ ชายนี่ ไวท์ เบคกิ้ง โซดา-อโล เฟรช",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture80.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ ออลล์ ชายนี่ ไวท์ เบคกิ้ง โซดา-อโล เฟรช"
+  },
+  {
+    code: "Picture81",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "เอ็กซ์เปิร์ต ไวท์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture81.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ เอ็กซ์เปิร์ต ไวท์"
+  },
+  {
+    code: "Picture82",
+    brand: "ยาสีฟันดาร์ลี่",
+    name: "เอ็กซ์เปิร์ต เฟรช",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย"],
+    image: "images/Picture82.PNG",
+    imageAlt: "ยาสีฟันดาร์ลี่ เอ็กซ์เปิร์ต เฟรช"
+  },
+  {
+    code: "Picture87",
+    brand: "ยาสีฟันซิสเท็มมา",
+    name: "Advanced OD",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย"],
+    image: "images/Picture87.PNG",
+    imageAlt: "ยาสีฟันซิสเท็มมา Advanced OD"
+  },
+  {
+    code: "Picture88",
+    brand: "ยาสีฟันออรัลเมด",
+    name: "ออรัลเมดคิด ผสมสมุนไพรสกัด (กลิ่นส้ม)",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "สำหรับเด็ก",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture88.PNG",
+    imageAlt: "ยาสีฟันออรัลเมด ออรัลเมดคิด ผสมสมุนไพรสกัด (กลิ่นส้ม)"
+  },
+  {
+    code: "Picture89",
+    brand: "ยาสีฟันออรัลเมด",
+    name: "ออรัลเมดคิด ผสมสมุนไพรสกัด (กลิ่นสตรอเบอร์รี่)",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "สำหรับเด็ก",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture89.PNG",
+    imageAlt: "ยาสีฟันออรัลเมด ออรัลเมดคิด ผสมสมุนไพรสกัด (กลิ่นสตรอเบอร์รี่)"
+  },
+  {
+    code: "Picture90",
+    brand: "ยาสีฟันออรัลเมด",
+    name: "ออรัลเมดคิด ผสมสมุนไพรสกัด (กลิ่นโคล่า)",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "สำหรับเด็ก",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture90.PNG",
+    imageAlt: "ยาสีฟันออรัลเมด ออรัลเมดคิด ผสมสมุนไพรสกัด (กลิ่นโคล่า)"
+  },
+  {
+    code: "Picture91",
+    brand: "ยาสีฟันออรัลเมด",
+    name: "Platinum",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture91.PNG",
+    imageAlt: "ยาสีฟันออรัลเมด Platinum"
+  },
+  {
+    code: "Picture92",
+    brand: "ยาสีฟันออรัลเมด",
+    name: "Q10",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
+    image: "images/Picture92.PNG",
+    imageAlt: "ยาสีฟันออรัลเมด Q10"
+  },
+  {
+    code: "Picture93",
+    brand: "ยาสีฟันโคโดโม",
+    name: "ชนิดเจล กลิ่นสตรอเบอร์รี่",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "0.5-12 ปี",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture93.PNG",
+    imageAlt: "ยาสีฟันโคโดโม ชนิดเจล กลิ่นสตรอเบอร์รี่"
+  },
+  {
+    code: "Picture94",
+    brand: "ยาสีฟันโคโดโม",
+    name: "ชนิดเจล กลิ่นบับเบิ้ลฟรุ๊ต",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "0.5-12 ปี",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture94.PNG",
+    imageAlt: "ยาสีฟันโคโดโม ชนิดเจล กลิ่นบับเบิ้ลฟรุ๊ต"
+  },
+  {
+    code: "Picture95",
+    brand: "ยาสีฟันโคโดโม",
+    name: "ชนิดเจล กลิ่นส้ม",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "0.5-12 ปี",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture95.PNG",
+    imageAlt: "ยาสีฟันโคโดโม ชนิดเจล กลิ่นส้ม"
+  },
+  {
+    code: "Picture96",
+    brand: "ยาสีฟันโคโดโม",
+    name: "ชนิดครีม กลิ่นองุ่น",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "0.5-12 ปี",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture96.PNG",
+    imageAlt: "ยาสีฟันโคโดโม ชนิดครีม กลิ่นองุ่น"
+  },
+  {
+    code: "Picture97",
+    brand: "ยาสีฟันโคโดโม",
+    name: "ชนิดครีม กลิ่นสตรอเบอร์รี่",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "0.5-12 ปี",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture97.PNG",
+    imageAlt: "ยาสีฟันโคโดโม ชนิดครีม กลิ่นสตรอเบอร์รี่"
+  },
+  {
+    code: "Picture98",
+    brand: "ยาสีฟันโคโดโม",
+    name: "ชนิดครีม กลิ่นส้ม",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "0.5-12 ปี",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture98.PNG",
+    imageAlt: "ยาสีฟันโคโดโม ชนิดครีม กลิ่นส้ม"
+  },
+  {
+    code: "Picture99",
+    brand: "ยาสีฟันโคโดโม",
+    name: "ซูเปอร์การ์ด (รสฟรุ๊ตตี้ คูลมินต์)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "6 ปีขึ้นไป",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture99.PNG",
+    imageAlt: "ยาสีฟันโคโดโม ซูเปอร์การ์ด (รสฟรุ๊ตตี้ คูลมินต์)"
+  },
+  {
+    code: "Picture100",
+    brand: "ยาสีฟันโคโดโม",
+    name: "ซูเปอร์การ์ด (รสสตรอเบอร์รี่ เฟรช มินต์)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "6 ปีขึ้นไป",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture100.PNG",
+    imageAlt: "ยาสีฟันโคโดโม ซูเปอร์การ์ด (รสสตรอเบอร์รี่ เฟรช มินต์)"
+  },
+  {
+    code: "Picture101",
+    brand: "ยาสีฟันโคโดโม",
+    name: "ออร์แกนิค",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "0.5 ปีขึ้นไป",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
+    image: "images/Picture101.PNG",
+    imageAlt: "ยาสีฟันโคโดโม ออร์แกนิค"
+  },
+  {
+    code: "Picture102",
+    brand: "ยาสีฟันเซ็นท์แอนดรูว์",
+    name: "ยาสีฟันเด็กโดราเอม่อน",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "6-9 ปี",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture102.PNG",
+    imageAlt: "ยาสีฟันเซ็นท์แอนดรูว์ ยาสีฟันเด็กโดราเอม่อน"
+  },
+  {
+    code: "Picture104",
+    brand: "ยาสีฟันพาโรดอนแทกซ์",
+    name: "เอ็กซ์ตร้า เฟรช",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
+    image: "images/Picture104.PNG",
+    imageAlt: "ยาสีฟันพาโรดอนแทกซ์ เอ็กซ์ตร้า เฟรช"
+  },
+  {
+    code: "Picture105",
+    brand: "ยาสีฟันพาโรดอนแทกซ์",
+    name: "เฮอร์บัล​ เฟรช",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
+    image: "images/Picture105.PNG",
+    imageAlt: "ยาสีฟันพาโรดอนแทกซ์ เฮอร์บัล​ เฟรช"
+  },
+  {
+    code: "Picture106",
+    brand: "ยาสีฟันพาโรดอนแทกซ์",
+    name: "เดลี่ ไวท์เทนนิ่ง",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
+    image: "images/Picture106.PNG",
+    imageAlt: "ยาสีฟันพาโรดอนแทกซ์ เดลี่ ไวท์เทนนิ่ง"
+  },
+  {
+    code: "Picture107",
+    brand: "ยาสีฟันพาโรดอนแทกซ์",
+    name: "โพรเทคท์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
+    image: "images/Picture107.PNG",
+    imageAlt: "ยาสีฟันพาโรดอนแทกซ์ โพรเทคท์"
+  },
+  {
+    code: "Picture110",
+    brand: "ยาสีฟันซอลส์",
+    name: "ออริจินัล",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture110.PNG",
+    imageAlt: "ยาสีฟันซอลส์ ออริจินัล"
+  },
+  {
+    code: "Picture111",
+    brand: "ยาสีฟันซอลส์",
+    name: "เฟรช แจเปนนิส มินต์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture111.PNG",
+    imageAlt: "ยาสีฟันซอลส์ เฟรช แจเปนนิส มินต์"
+  },
+  {
+    code: "Picture112",
+    brand: "ยาสีฟันซอลส์",
+    name: "เฮอร์เบิล แบมบู รีลีฟ",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture112.PNG",
+    imageAlt: "ยาสีฟันซอลส์ เฮอร์เบิล แบมบู รีลีฟ"
+  },
+  {
+    code: "Picture113",
+    brand: "ยาสีฟันซอลส์",
+    name: "ตรีผลา",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture113.PNG",
+    imageAlt: "ยาสีฟันซอลส์ ตรีผลา"
+  },
+  {
+    code: "Picture114",
+    brand: "ยาสีฟันซอลส์",
+    name: "เฮอร์เบิล พิงค์ซอลท์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture114.PNG",
+    imageAlt: "ยาสีฟันซอลส์ เฮอร์เบิล พิงค์ซอลท์"
+  },
+  {
+    code: "Picture115",
+    brand: "ยาสีฟันซอลส์",
+    name: "อินเท็นซีฟ กัมแคร์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture115.PNG",
+    imageAlt: "ยาสีฟันซอลส์ อินเท็นซีฟ กัมแคร์"
+  },
+  {
+    code: "Picture119",
+    brand: "ยาสีฟันเซ็นโซดายน์",
+    name: "เฟรช มินท์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture119.PNG",
+    imageAlt: "ยาสีฟันเซ็นโซดายน์ เฟรช มินท์"
+  },
+  {
+    code: "Picture120",
+    brand: "ยาสีฟันเซ็นโซดายน์",
+    name: "เจนเทิล ไวท์เทนนิ่ง",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ป้องกันฟันผุ"],
+    image: "images/Picture120.PNG",
+    imageAlt: "ยาสีฟันเซ็นโซดายน์ เจนเทิล ไวท์เทนนิ่ง"
+  },
+  {
+    code: "Picture121",
+    brand: "ยาสีฟันเซ็นโซดายน์",
+    name: "มัลติแคร์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture121.PNG",
+    imageAlt: "ยาสีฟันเซ็นโซดายน์ มัลติแคร์"
+  },
+  {
+    code: "Picture122",
+    brand: "ยาสีฟันเซ็นโซดายน์",
+    name: "กัมแคร์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture122.PNG",
+    imageAlt: "ยาสีฟันเซ็นโซดายน์ กัมแคร์"
+  },
+  {
+    code: "Picture124",
+    brand: "ยาสีฟันเซ็นโซดายน์",
+    name: "รีแพร์ &โพรเทคท์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ"],
+    image: "images/Picture124.PNG",
+    imageAlt: "ยาสีฟันเซ็นโซดายน์ รีแพร์ &โพรเทคท์"
+  },
+  {
+    code: "Picture125",
+    brand: "ยาสีฟันเซ็นโซดายน์",
+    name: "รีแพร์ & โพรเทคท์\nเอ็กซ์ตร้า เฟรช",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ"],
+    image: "images/Picture125.PNG",
+    imageAlt: "ยาสีฟันเซ็นโซดายน์ รีแพร์ & โพรเทคท์\nเอ็กซ์ตร้า เฟรช"
+  },
+  {
+    code: "Picture126",
+    brand: "ยาสีฟันเซ็นโซดายน์",
+    name: "รีแพร์ & โพรเทคท์\nไวท์เทนนิ่ง",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ป้องกันฟันผุ"],
+    image: "images/Picture126.PNG",
+    imageAlt: "ยาสีฟันเซ็นโซดายน์ รีแพร์ & โพรเทคท์\nไวท์เทนนิ่ง"
+  },
+  {
+    code: "Picture127",
+    brand: "ยาสีฟันเซ็นโซดายน์",
+    name: "ดีพ คลีน",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture127.PNG",
+    imageAlt: "ยาสีฟันเซ็นโซดายน์ ดีพ คลีน"
+  },
+  {
+    code: "Picture129",
+    brand: "ยาสีฟันเซ็นโซดายน์",
+    name: "แรพพิด แอคชั่น",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1040,
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ"],
+    image: "images/Picture129.PNG",
+    imageAlt: "ยาสีฟันเซ็นโซดายน์ แรพพิด แอคชั่น"
+  },
+  {
+    code: "Picture131",
+    brand: "ยาสีฟันเทพไทย ผสมฟลูออไรด์",
+    name: "สูตรเข้มข้น รสดั้งเดิม",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture131.PNG",
+    imageAlt: "ยาสีฟันเทพไทย ผสมฟลูออไรด์ สูตรเข้มข้น รสดั้งเดิม"
+  },
+  {
+    code: "Picture132",
+    brand: "ยาสีฟันเทพไทย ผสมฟลูออไรด์",
+    name: "สูตรเข้มข้น มิกซ์ฟรุ๊ต",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture132.PNG",
+    imageAlt: "ยาสีฟันเทพไทย ผสมฟลูออไรด์ สูตรเข้มข้น มิกซ์ฟรุ๊ต"
+  },
+  {
+    code: "Picture133",
+    brand: "ยาสีฟันเทพไทย ผสมฟลูออไรด์",
+    name: "สูตรเข้มข้น เกลือ",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture133.PNG",
+    imageAlt: "ยาสีฟันเทพไทย ผสมฟลูออไรด์ สูตรเข้มข้น เกลือ"
+  },
+  {
+    code: "Picture134",
+    brand: "ยาสีฟันเทพไทย ผสมฟลูออไรด์",
+    name: "สูตรเข้มข้น สเปียร์มิ้นท์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture134.PNG",
+    imageAlt: "ยาสีฟันเทพไทย ผสมฟลูออไรด์ สูตรเข้มข้น สเปียร์มิ้นท์"
+  },
+  {
+    code: "Picture135",
+    brand: "ยาสีฟันเทพไทย",
+    name: "สูตรลดการเสียวฟัน รสดั้งเดิม",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture135.PNG",
+    imageAlt: "ยาสีฟันเทพไทย สูตรลดการเสียวฟัน รสดั้งเดิม"
+  },
+  {
+    code: "Picture136",
+    brand: "ยาสีฟันเทพไทย",
+    name: "สูตรลดการเสียวฟัน สเปียร์มิ้นท์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture136.PNG",
+    imageAlt: "ยาสีฟันเทพไทย สูตรลดการเสียวฟัน สเปียร์มิ้นท์"
+  },
+  {
+    code: "Picture137",
+    brand: "ยาสีฟันเดนทิสเต้",
+    name: "ยาสีฟันแปรงแห้งสำหรับเด็ก กลิ่นสตรอว์เบอร์รี่",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "2 ปีขึ้นไป",
+    fluoride: 1000,
+    props: ["ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ", "ไม่มีสาร SLS"],
+    image: "images/Picture137.PNG",
+    imageAlt: "ยาสีฟันเดนทิสเต้ ยาสีฟันแปรงแห้งสำหรับเด็ก กลิ่นสตรอว์เบอร์รี่"
+  },
+  {
+    code: "Picture141",
+    brand: "ยาสีฟันเดนทิสเต้",
+    name: "Premium Care",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture141.PNG",
+    imageAlt: "ยาสีฟันเดนทิสเต้ Premium Care"
+  },
+  {
+    code: "Picture146",
+    brand: "ยาสีฟันเดนทิสเต้",
+    name: "Remin Fluoride (สูตรแปรงแห้ง)",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 500,
+    fluorideLabel: "≤ 500 ppm",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ลดอาการเสียวฟัน", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
+    image: "images/Picture146.PNG",
+    imageAlt: "ยาสีฟันเดนทิสเต้ Remin Fluoride (สูตรแปรงแห้ง)"
+  },
+  {
+    code: "Picture147",
+    brand: "ยาสีฟันเดนทิสเต้",
+    name: "Repaire",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย"],
+    image: "images/Picture147.PNG",
+    imageAlt: "ยาสีฟันเดนทิสเต้ Repaire"
+  },
+  {
+    code: "Picture156",
+    brand: "ยาสีฟันดอกบัวคู่",
+    name: "เอเวอร์เฟรช",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture156.PNG",
+    imageAlt: "ยาสีฟันดอกบัวคู่ เอเวอร์เฟรช"
+  },
+  {
+    code: "Picture159",
+    brand: "ยาสีฟันดอกบัวคู่",
+    name: "ฟ้าทะลายโจร",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture159.PNG",
+    imageAlt: "ยาสีฟันดอกบัวคู่ ฟ้าทะลายโจร"
+  },
+  {
+    code: "Picture160",
+    brand: "ยาสีฟันสไมล์ออน",
+    name: "ฟลูออไรด์ และว่านหางจระเข้",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 857,
+    props: ["ทำให้ฟันขาว", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
+    image: "images/Picture160.PNG",
+    imageAlt: "ยาสีฟันสไมล์ออน ฟลูออไรด์ และว่านหางจระเข้"
+  },
+  {
+    code: "Picture164",
+    brand: "ยาสีฟันออรัลเฮิร์บ",
+    name: "plus fluoride",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย"],
+    image: "images/Picture164.PNG",
+    imageAlt: "ยาสีฟันออรัลเฮิร์บ plus fluoride"
+  },
+  {
+    code: "Picture167",
+    brand: "ยาสีฟันกิฟฟารีน",
+    name: "ผสมสมุนไพร กิฟฟี่ ฟาร์ม (สตรอเบอรี่)",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture167.PNG",
+    imageAlt: "ยาสีฟันกิฟฟารีน ผสมสมุนไพร กิฟฟี่ ฟาร์ม (สตรอเบอรี่)"
+  },
+  {
+    code: "Picture168",
+    brand: "ยาสีฟันกิฟฟารีน",
+    name: "ผสมสมุนไพร กิฟฟี่ ฟาร์ม (มิ้นท์)",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture168.PNG",
+    imageAlt: "ยาสีฟันกิฟฟารีน ผสมสมุนไพร กิฟฟี่ ฟาร์ม (มิ้นท์)"
+  },
+  {
+    code: "Picture169",
+    brand: "ยาสีฟันกิฟฟารีน",
+    name: "ผสมสมุนไพร กิฟฟี่ ฟาร์ม (ส้ม)",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture169.PNG",
+    imageAlt: "ยาสีฟันกิฟฟารีน ผสมสมุนไพร กิฟฟี่ ฟาร์ม (ส้ม)"
+  },
+  {
+    code: "Picture170",
+    brand: "ยาสีฟันกิฟฟารีน",
+    name: "BIO HERBAL",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1050,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture170.PNG",
+    imageAlt: "ยาสีฟันกิฟฟารีน BIO HERBAL"
+  },
+  {
+    code: "Picture173",
+    brand: "ยาสีฟันกิฟฟารีน",
+    name: "BIO HERBAL DENTE whitening",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture173.PNG",
+    imageAlt: "ยาสีฟันกิฟฟารีน BIO HERBAL DENTE whitening"
+  },
+  {
+    code: "Picture174",
+    brand: "ยาสีฟันกิฟฟารีน",
+    name: "BIOTECH",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture174.PNG",
+    imageAlt: "ยาสีฟันกิฟฟารีน BIOTECH"
+  },
+  {
+    code: "Picture175",
+    brand: "ยาสีฟันกิฟฟารีน",
+    name: "HERBAL FRESH ORAL CARE",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1042,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture175.PNG",
+    imageAlt: "ยาสีฟันกิฟฟารีน HERBAL FRESH ORAL CARE"
+  },
+  {
+    code: "Picture176",
+    brand: "ยาสีฟันกิฟฟารีน",
+    name: "BAMBOO CHARCOAL SENSITIVE CARE",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture176.PNG",
+    imageAlt: "ยาสีฟันกิฟฟารีน BAMBOO CHARCOAL SENSITIVE CARE"
+  },
+  {
+    code: "Picture179",
+    brand: "ยาสีฟันกิฟฟารีน",
+    name: "BIO HERBAL PREMIUM WHITENING",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
+    image: "images/Picture179.PNG",
+    imageAlt: "ยาสีฟันกิฟฟารีน BIO HERBAL PREMIUM WHITENING"
+  },
+  {
+    code: "Picture181",
+    brand: "ยาสีฟันแอมเวย์",
+    name: "Glister multi-action fluoride (รสมิ้นท์)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture181.PNG",
+    imageAlt: "ยาสีฟันแอมเวย์ Glister multi-action fluoride (รสมิ้นท์)"
+  },
+  {
+    code: "Picture182",
+    brand: "ยาสีฟันแอมเวย์",
+    name: "Glister multi-action white tea (รสชาขาว)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture182.PNG",
+    imageAlt: "ยาสีฟันแอมเวย์ Glister multi-action white tea (รสชาขาว)"
+  },
+  {
+    code: "Picture183",
+    brand: "ยาสีฟันแอมเวย์",
+    name: "Glister multi-action herbal",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
+    image: "images/Picture183.PNG",
+    imageAlt: "ยาสีฟันแอมเวย์ Glister multi-action herbal"
+  },
+  {
+    code: "Picture184",
+    brand: "ยาสีฟันแอมเวย์",
+    name: "Glister multi-action fluoride (plant-based รสมิ้นท์)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture184.PNG",
+    imageAlt: "ยาสีฟันแอมเวย์ Glister multi-action fluoride (plant-based รสมิ้นท์)"
+  },
+  {
+    code: "Picture185",
+    brand: "ยาสีฟันแอมเวย์",
+    name: "Glister multi-action herbal (plant-based)",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
+    image: "images/Picture185.PNG",
+    imageAlt: "ยาสีฟันแอมเวย์ Glister multi-action herbal (plant-based)"
+  },
+  {
+    code: "Picture212",
+    brand: "ยาสีฟันดีเด้นท์",
+    name: "kids",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "2-6 ปี",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture212.PNG",
+    imageAlt: "ยาสีฟันดีเด้นท์ kids"
+  },
+  {
+    code: "Picture213",
+    brand: "ยาสีฟันดีเด้นท์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture213.PNG",
+    imageAlt: "ยาสีฟันดีเด้นท์"
+  },
+  {
+    code: "Picture214",
+    brand: "ยาสีฟันเดนทัลสวิต",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ไม่ระบุ"],
+    image: "images/Picture214.PNG",
+    imageAlt: "ยาสีฟันเดนทัลสวิต"
+  },
+  {
+    code: "Picture223",
+    brand: "ยาสีฟันด็อกเตอร์พงศ์",
+    name: "INT-100 WAKE ME",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ", "ไม่มีสาร SLS"],
+    image: "images/Picture223.PNG",
+    imageAlt: "ยาสีฟันด็อกเตอร์พงศ์ INT-100 WAKE ME"
+  },
+  {
+    code: "Picture224",
+    brand: "ยาสีฟันจุฬาเฮิร์บ",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
+    image: "images/Picture224.PNG",
+    imageAlt: "ยาสีฟันจุฬาเฮิร์บ"
+  },
+  {
+    code: "Picture228",
+    brand: "ยาสีฟันออรัลบี",
+    name: "3D White Luxe Fresh Breath",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1100,
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture228.PNG",
+    imageAlt: "ยาสีฟันออรัลบี 3D White Luxe Fresh Breath"
+  },
+  {
+    code: "Picture229",
+    brand: "ยาสีฟันออรัลบี",
+    name: "3D White Luxe Glamorous White",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1100,
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture229.PNG",
+    imageAlt: "ยาสีฟันออรัลบี 3D White Luxe Glamorous White"
+  },
+  {
+    code: "Picture230",
+    brand: "ยาสีฟันออรัลบี",
+    name: "3D White Luxe Diamond strong",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1100,
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture230.PNG",
+    imageAlt: "ยาสีฟันออรัลบี 3D White Luxe Diamond strong"
+  },
+  {
+    code: "Picture234",
+    brand: "ยาสีฟันออรัลบี",
+    name: "3D White Fast White (Cooling mint)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1100,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture234.PNG",
+    imageAlt: "ยาสีฟันออรัลบี 3D White Fast White (Cooling mint)"
+  },
+  {
+    code: "Picture236",
+    brand: "ยาสีฟันออรัลบี",
+    name: "Stage Berry Bubble",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "3 ปีขึ้นไป",
+    fluoride: 500,
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture236.PNG",
+    imageAlt: "ยาสีฟันออรัลบี Stage Berry Bubble"
+  },
+  {
+    code: "Picture239",
+    brand: "ยาสีฟันสุข สกิน เฮิร์บ",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture239.PNG",
+    imageAlt: "ยาสีฟันสุข สกิน เฮิร์บ"
+  },
+  {
+    code: "Picture241",
+    brand: "ยาสีฟันสแปลท",
+    name: "Professional White Plus",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "16 ปีขึ้นไป",
+    fluoride: 1000,
+    props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ไม่มีสาร SLS"],
+    image: "images/Picture241.PNG",
+    imageAlt: "ยาสีฟันสแปลท Professional White Plus"
+  },
+  {
+    code: "Picture262",
+    brand: "ยาสีฟันทีเฟรช",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย"],
+    image: "images/Picture262.PNG",
+    imageAlt: "ยาสีฟันทีเฟรช"
+  },
+  {
+    code: "Picture263",
+    brand: "ยาสีฟันทรีเฮิร์บ",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture263.PNG",
+    imageAlt: "ยาสีฟันทรีเฮิร์บ"
+  },
+  {
+    code: "Picture264",
+    brand: "ยาสีฟันวอนเดอร์สมาย",
+    name: "Kids",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "6 เดือนขึ้นไป",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ", "ไม่มีสาร SLS"],
+    image: "images/Picture264.PNG",
+    imageAlt: "ยาสีฟันวอนเดอร์สมาย Kids"
+  },
+  {
+    code: "Picture266",
+    brand: "ยาสีฟันยู",
+    name: "Advanced Probiotic & PINE NEEDLE",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture266.PNG",
+    imageAlt: "ยาสีฟันยู Advanced Probiotic & PINE NEEDLE"
+  },
+  {
+    code: "Picture272",
+    brand: "ยาสีฟันมีเดียน เดนทัล ไอคิว 93%",
+    name: "Tartar Care Original",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture272.PNG",
+    imageAlt: "ยาสีฟันมีเดียน เดนทัล ไอคิว 93% Tartar Care Original"
+  },
+  {
+    code: "Picture273",
+    brand: "ยาสีฟันมีเดียน เดนทัล ไอคิว 93%",
+    name: "Tartar Care White",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture273.PNG",
+    imageAlt: "ยาสีฟันมีเดียน เดนทัล ไอคิว 93% Tartar Care White"
+  },
+  {
+    code: "Picture274",
+    brand: "ยาสีฟันมีเดียน เดนทัล ไอคิว 93%",
+    name: "Tartar Care Max Fresh",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture274.PNG",
+    imageAlt: "ยาสีฟันมีเดียน เดนทัล ไอคิว 93% Tartar Care Max Fresh"
+  },
+  {
+    code: "Picture275",
+    brand: "ยาสีฟันมีเดียน เดนทัล ไอคิว 93%",
+    name: "Tartar Care Gum Protection",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture275.PNG",
+    imageAlt: "ยาสีฟันมีเดียน เดนทัล ไอคิว 93% Tartar Care Gum Protection"
+  },
+  {
+    code: "Picture279",
+    brand: "ยาสีฟันด็อกเตอร์เร",
+    name: "Peach-Mint (Kids)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "1.5 ปีขึ้นไป",
+    fluoride: 500,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture279.PNG",
+    imageAlt: "ยาสีฟันด็อกเตอร์เร Peach-Mint (Kids)"
+  },
+  {
+    code: "Picture280",
+    brand: "ยาสีฟันด็อกเตอร์เร",
+    name: "Natural-Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture280.PNG",
+    imageAlt: "ยาสีฟันด็อกเตอร์เร Natural-Mint"
+  },
+  {
+    code: "Picture281",
+    brand: "ยาสีฟันด็อกเตอร์เร",
+    name: "Citrus Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ทำให้ฟันขาว", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture281.PNG",
+    imageAlt: "ยาสีฟันด็อกเตอร์เร Citrus Mint"
+  },
+  {
+    code: "Picture282",
+    brand: "ยาสีฟันด็อกเตอร์เร",
+    name: "Wintergreen Oil",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture282.PNG",
+    imageAlt: "ยาสีฟันด็อกเตอร์เร Wintergreen Oil"
+  },
+  {
+    code: "Picture283",
+    brand: "ยาสีฟันด็อกเตอร์เร",
+    name: "Charcoal",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ทำให้ฟันขาว", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture283.PNG",
+    imageAlt: "ยาสีฟันด็อกเตอร์เร Charcoal"
+  },
+  {
+    code: "Picture284",
+    brand: "ยาสีฟันด็อกเตอร์เร",
+    name: "Himalayan Pink Salt",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ทำให้ฟันขาว", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture284.PNG",
+    imageAlt: "ยาสีฟันด็อกเตอร์เร Himalayan Pink Salt"
+  },
+  {
+    code: "Picture289",
+    brand: "ยาสีฟันเดนติคอน",
+    name: "Q10 total care",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ลดอาการเสียวฟัน"],
+    image: "images/Picture289.PNG",
+    imageAlt: "ยาสีฟันเดนติคอน Q10 total care"
+  },
+  {
+    code: "Picture290",
+    brand: "ยาสีฟันเดนติคอน",
+    name: "Q10 Plus Bamboo Salt",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture290.PNG",
+    imageAlt: "ยาสีฟันเดนติคอน Q10 Plus Bamboo Salt"
+  },
+  {
+    code: "Picture301",
+    brand: "ยาสีฟันบายโภคา",
+    name: "สูตรเพิ่มฟลูออไรด์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย"],
+    image: "images/Picture301.PNG",
+    imageAlt: "ยาสีฟันบายโภคา สูตรเพิ่มฟลูออไรด์"
+  },
+  {
+    code: "Picture302",
+    brand: "ยาสีฟันไพโอดอนทิล",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture302.PNG",
+    imageAlt: "ยาสีฟันไพโอดอนทิล"
+  },
+  {
+    code: "Picture309",
+    brand: "ยาสีฟันมาวิส",
+    name: "Cinnamon Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture309.PNG",
+    imageAlt: "ยาสีฟันมาวิส Cinnamon Mint"
+  },
+  {
+    code: "Picture310",
+    brand: "ยาสีฟันมาวิส",
+    name: "Aquatic Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture310.PNG",
+    imageAlt: "ยาสีฟันมาวิส Aquatic Mint"
+  },
+  {
+    code: "Picture311",
+    brand: "ยาสีฟันมาวิส",
+    name: "Ginger Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture311.PNG",
+    imageAlt: "ยาสีฟันมาวิส Ginger Mint"
+  },
+  {
+    code: "Picture312",
+    brand: "ยาสีฟันมาวิส",
+    name: "Classic Strong Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture312.PNG",
+    imageAlt: "ยาสีฟันมาวิส Classic Strong Mint"
+  },
+  {
+    code: "Picture313",
+    brand: "ยาสีฟันมาวิส",
+    name: "Jasmin Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture313.PNG",
+    imageAlt: "ยาสีฟันมาวิส Jasmin Mint"
+  },
+  {
+    code: "Picture314",
+    brand: "ยาสีฟันมาวิส",
+    name: "Whitening Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture314.PNG",
+    imageAlt: "ยาสีฟันมาวิส Whitening Mint"
+  },
+  {
+    code: "Picture315",
+    brand: "ยาสีฟันมาวิส",
+    name: "Amarelli Licorice",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture315.PNG",
+    imageAlt: "ยาสีฟันมาวิส Amarelli Licorice"
+  },
+  {
+    code: "Picture316",
+    brand: "ยาสีฟันมาวิส",
+    name: "Sensitive Gums Gentle Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ดูแลสุขภาพเหงือก"],
+    image: "images/Picture316.PNG",
+    imageAlt: "ยาสีฟันมาวิส Sensitive Gums Gentle Mint"
+  },
+  {
+    code: "Picture317",
+    brand: "ยาสีฟันมาวิส",
+    name: "Smokers Whitening Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture317.PNG",
+    imageAlt: "ยาสีฟันมาวิส Smokers Whitening Mint"
+  },
+  {
+    code: "Picture318",
+    brand: "ยาสีฟันณัฐฐิญา",
+    name: "แบบหลอด (ครีม)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture318.PNG",
+    imageAlt: "ยาสีฟันณัฐฐิญา แบบหลอด (ครีม)"
+  },
+  {
+    code: "Picture321",
+    brand: "ยาสีฟันสกินแลป",
+    name: "Premium Fesh Smile",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
+    image: "images/Picture321.PNG",
+    imageAlt: "ยาสีฟันสกินแลป Premium Fesh Smile"
+  },
+  {
+    code: "Picture322",
+    brand: "ยาสีฟันสกินแลป",
+    name: "Mouthwash-infused",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
+    image: "images/Picture322.PNG",
+    imageAlt: "ยาสีฟันสกินแลป Mouthwash-infused"
+  },
+  {
+    code: "Picture323",
+    brand: "ยาสีฟันสกินแลป",
+    name: "Organic Premium Herbs",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
+    image: "images/Picture323.PNG",
+    imageAlt: "ยาสีฟันสกินแลป Organic Premium Herbs"
+  },
+  {
+    code: "Picture326",
+    brand: "ยาสีฟันโอราทู มี",
+    name: "Natural Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture326.PNG",
+    imageAlt: "ยาสีฟันโอราทู มี Natural Mint"
+  },
+  {
+    code: "Picture327",
+    brand: "ยาสีฟันโอราทู มี",
+    name: "Peach Leaf Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture327.PNG",
+    imageAlt: "ยาสีฟันโอราทู มี Peach Leaf Mint"
+  },
+  {
+    code: "Picture328",
+    brand: "ยาสีฟันโอราทู มี",
+    name: "Apple & Rose Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture328.PNG",
+    imageAlt: "ยาสีฟันโอราทู มี Apple & Rose Mint"
+  },
+  {
+    code: "Picture329",
+    brand: "ยาสีฟันโอราทู มี",
+    name: "Floral White Tea",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture329.PNG",
+    imageAlt: "ยาสีฟันโอราทู มี Floral White Tea"
+  },
+  {
+    code: "Picture330",
+    brand: "ยาสีฟันโอราทู มี",
+    name: "Aroma Sparkling Citrus Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture330.PNG",
+    imageAlt: "ยาสีฟันโอราทู มี Aroma Sparkling Citrus Mint"
+  },
+  {
+    code: "Picture331",
+    brand: "ยาสีฟันโอราทู มี",
+    name: "Aroma Dreamy Lavander Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture331.PNG",
+    imageAlt: "ยาสีฟันโอราทู มี Aroma Dreamy Lavander Mint"
+  },
+  {
+    code: "Picture332",
+    brand: "ยาสีฟันโอราทู มี",
+    name: "Aroma Active Berry Mint",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture332.PNG",
+    imageAlt: "ยาสีฟันโอราทู มี Aroma Active Berry Mint"
+  },
+  {
+    code: "Picture333",
+    brand: "ยาสีฟันโอราทู มี",
+    name: "Stain Clear",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว"],
+    image: "images/Picture333.PNG",
+    imageAlt: "ยาสีฟันโอราทู มี Stain Clear"
+  },
+  {
+    code: "Picture336",
+    brand: "ยาสีฟันโอราทู พรีเมี่ยม",
+    name: "Stain Clear (Mint)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture336.PNG",
+    imageAlt: "ยาสีฟันโอราทู พรีเมี่ยม Stain Clear (Mint)"
+  },
+  {
+    code: "Picture337",
+    brand: "ยาสีฟันโอราทู พรีเมี่ยม",
+    name: "Stain Clear (Aromatic)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture337.PNG",
+    imageAlt: "ยาสีฟันโอราทู พรีเมี่ยม Stain Clear (Aromatic)"
+  },
+  {
+    code: "Picture338",
+    brand: "ยาสีฟันโอราทู",
+    name: "Stripe Paste MH",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture338.PNG",
+    imageAlt: "ยาสีฟันโอราทู Stripe Paste MH"
+  },
+  {
+    code: "Picture356",
+    brand: "ยาสีฟันอภัยภูเบศร",
+    name: "สมุนไพรกระชาย สูตรโทเทิลแคร์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture356.PNG",
+    imageAlt: "ยาสีฟันอภัยภูเบศร สมุนไพรกระชาย สูตรโทเทิลแคร์"
+  },
+  {
+    code: "Picture358",
+    brand: "ยาสีฟันอีโมฟอร์ม",
+    name: "เอฟ สูตรป้องกันฟันผุ",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture358.PNG",
+    imageAlt: "ยาสีฟันอีโมฟอร์ม เอฟ สูตรป้องกันฟันผุ"
+  },
+  {
+    code: "Picture359",
+    brand: "ยาสีฟันแฮวอน",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture359.PNG",
+    imageAlt: "ยาสีฟันแฮวอน"
+  },
+  {
+    code: "Picture363",
+    brand: "ยาสีฟันเวลเดนท์",
+    name: "Premium Thai Herb",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture363.PNG",
+    imageAlt: "ยาสีฟันเวลเดนท์ Premium Thai Herb"
+  },
+  {
+    code: "Picture367",
+    brand: "ยาสีฟันดีพราวด์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture367.PNG",
+    imageAlt: "ยาสีฟันดีพราวด์"
+  },
+  {
+    code: "Picture369",
+    brand: "ยาสีฟันออร์โธ โปร ทูธเพสท์",
+    name: "กลิ่นแอปเปิ้ลมิ้นต์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
+    image: "images/Picture369.PNG",
+    imageAlt: "ยาสีฟันออร์โธ โปร ทูธเพสท์ กลิ่นแอปเปิ้ลมิ้นต์"
+  },
+  {
+    code: "Picture370",
+    brand: "ยาสีฟันออร์โธ โปร ทูธเพสท์",
+    name: "กลิ่นองุ่นโซดา (เจล)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
+    image: "images/Picture370.PNG",
+    imageAlt: "ยาสีฟันออร์โธ โปร ทูธเพสท์ กลิ่นองุ่นโซดา (เจล)"
+  },
+  {
+    code: "Picture376",
+    brand: "ยาสีฟันKindee",
+    name: "Organic Fluoride 500 ppm (Grape)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "1 ปีขึ้นไป",
+    fluoride: 500,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture376.PNG",
+    imageAlt: "ยาสีฟันKindee Organic Fluoride 500 ppm (Grape)"
+  },
+  {
+    code: "Picture377",
+    brand: "ยาสีฟันKindee",
+    name: "Organic Fluoride 500 ppm (Strawberry)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "1 ปีขึ้นไป",
+    fluoride: 500,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture377.PNG",
+    imageAlt: "ยาสีฟันKindee Organic Fluoride 500 ppm (Strawberry)"
+  },
+  {
+    code: "Picture378",
+    brand: "ยาสีฟันKindee",
+    name: "Organic Fluoride 1000 ppm (Strawberry)",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "2 ปีขึ้นไป",
+    fluoride: 1000,
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture378.PNG",
+    imageAlt: "ยาสีฟันKindee Organic Fluoride 1000 ppm (Strawberry)"
+  },
+  {
+    code: "Picture379",
+    brand: "ยาสีฟันKindee",
+    name: "Organic Fluoride 1000 ppm (Melon) Anti Plaque",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "2 ปีขึ้นไป",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture379.PNG",
+    imageAlt: "ยาสีฟันKindee Organic Fluoride 1000 ppm (Melon) Anti Plaque"
+  },
+  {
+    code: "Picture382",
+    brand: "ยาสีฟัน DR.DENT",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
+    image: "images/Picture382.PNG",
+    imageAlt: "ยาสีฟัน DR.DENT"
+  },
+  {
+    code: "Picture387",
+    brand: "ยาสีฟัน โอเค เฮอเบิ้ล รส ดับเบิ้ลมินท์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture387.PNG",
+    imageAlt: "ยาสีฟัน โอเค เฮอเบิ้ล รส ดับเบิ้ลมินท์"
+  },
+  {
+    code: "Picture388",
+    brand: "ยาสีฟัน โอเค เฮอเบิ้ล รส แตงโม",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture388.PNG",
+    imageAlt: "ยาสีฟัน โอเค เฮอเบิ้ล รส แตงโม"
+  },
+  {
+    code: "Picture390",
+    brand: "ยาสีฟันเดนท์พลัส multi care sensitive & gum",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
+    image: "images/Picture390.PNG",
+    imageAlt: "ยาสีฟันเดนท์พลัส multi care sensitive & gum"
+  },
+  {
+    code: "Picture393",
+    brand: "ยาสีฟันสุภาภรณ์ แบบตลับ",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture393.PNG",
+    imageAlt: "ยาสีฟันสุภาภรณ์ แบบตลับ"
+  },
+  {
+    code: "Picture394",
+    brand: "ยาสีฟันจอร์แดน step 1 กลิ่น สตรอเบอร์รี่",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "1-5 ปี",
+    fluoride: 500,
+    props: ["ป้องกันฟันผุ", "ไม่มีสาร SLS"],
+    image: "images/Picture394.PNG",
+    imageAlt: "ยาสีฟันจอร์แดน step 1 กลิ่น สตรอเบอร์รี่"
+  },
+  {
+    code: "Picture395",
+    brand: "ยาสีฟันจอร์แดน step 2 กลิ่น กรีนแอปเปิ้ล",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "6-12 ปี",
+    fluoride: 1000,
+    props: ["ดูแลฟันแท้ที่เกิดใหม่", "ไม่มีสาร SLS"],
+    image: "images/Picture395.PNG",
+    imageAlt: "ยาสีฟันจอร์แดน step 2 กลิ่น กรีนแอปเปิ้ล"
+  },
+  {
+    code: "Picture397",
+    brand: "ยาสีฟันสมุนไพรโบตัน เฮอร์เบิล เฟรช",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
+    image: "images/Picture397.PNG",
+    imageAlt: "ยาสีฟันสมุนไพรโบตัน เฮอร์เบิล เฟรช"
+  },
+  {
+    code: "Picture398",
+    brand: "ยาสีฟันทิสมา เฮิร์บ",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย"],
+    image: "images/Picture398.PNG",
+    imageAlt: "ยาสีฟันทิสมา เฮิร์บ"
+  },
+  {
+    code: "Picture401",
+    brand: "ยาสีฟันมายบาซิน สูตร พีระมิด ซี ซอลท์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ดูแลสุขภาพเหงือก"],
+    image: "images/Picture401.PNG",
+    imageAlt: "ยาสีฟันมายบาซิน สูตร พีระมิด ซี ซอลท์"
+  },
+  {
+    code: "Picture402",
+    brand: "ยาสีฟันเดนเที่ยม",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture402.PNG",
+    imageAlt: "ยาสีฟันเดนเที่ยม"
+  },
+  {
+    code: "Picture403",
+    brand: "ยาสีฟันเดนต้า เดนเต้",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture403.PNG",
+    imageAlt: "ยาสีฟันเดนต้า เดนเต้"
+  },
+  {
+    code: "Picture405",
+    brand: "ยาสีฟันชายนิ่ง",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture405.PNG",
+    imageAlt: "ยาสีฟันชายนิ่ง"
+  },
+  {
+    code: "Picture409",
+    brand: "ยาสีฟันสมุนไพรวีแคร์",
+    name: "เฟรชแคร์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
+    image: "images/Picture409.PNG",
+    imageAlt: "ยาสีฟันสมุนไพรวีแคร์ เฟรชแคร์"
+  },
+  {
+    code: "Picture410",
+    brand: "ยาสีฟันสมุนไพรวีแคร์",
+    name: "เซนซิทีฟแคร์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ"],
+    image: "images/Picture410.PNG",
+    imageAlt: "ยาสีฟันสมุนไพรวีแคร์ เซนซิทีฟแคร์"
+  },
+  {
+    code: "Picture412",
+    brand: "ยาสีฟันสมุนไพรไกรสร ดีเฮิร์บ",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture412.PNG",
+    imageAlt: "ยาสีฟันสมุนไพรไกรสร ดีเฮิร์บ"
+  },
+  {
+    code: "Picture414",
+    brand: "ยาสีฟันคูฬเดนท์ (CUDent) สูตรเคลือบฟัน",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ"],
+    image: "images/Picture414.PNG",
+    imageAlt: "ยาสีฟันคูฬเดนท์ (CUDent) สูตรเคลือบฟัน"
+  },
+  {
+    code: "Picture416",
+    brand: "ยาสีฟันโพรโพลิซ เดนเต้",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture416.PNG",
+    imageAlt: "ยาสีฟันโพรโพลิซ เดนเต้"
+  },
+  {
+    code: "Picture418",
+    brand: "ยาสีฟันสมุนไพรมายช้อยส์ Pure Herbal",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture418.PNG",
+    imageAlt: "ยาสีฟันสมุนไพรมายช้อยส์ Pure Herbal"
+  },
+  {
+    code: "Picture420",
+    brand: "ยาสีฟันเฮอร์เบีย",
+    name: "เฟรชเบรธ แอนด์ ดีท๊อกซ์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture420.PNG",
+    imageAlt: "ยาสีฟันเฮอร์เบีย เฟรชเบรธ แอนด์ ดีท๊อกซ์"
+  },
+  {
+    code: "Picture423",
+    brand: "ยาสีฟันเอ็มเดนท์ สูตรสดชื่น Softcool",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
+    image: "images/Picture423.PNG",
+    imageAlt: "ยาสีฟันเอ็มเดนท์ สูตรสดชื่น Softcool"
+  },
+  {
+    code: "Picture428",
+    brand: "ยาสีฟันสมุนไพรวิดอะเวย์ สูตรเทอร์ปีนแอนด์มิ้นต์",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture428.PNG",
+    imageAlt: "ยาสีฟันสมุนไพรวิดอะเวย์ สูตรเทอร์ปีนแอนด์มิ้นต์"
+  },
+  {
+    code: "Picture429",
+    brand: "ยาสีฟันสมุนไพรกู๊ดดแกร์นิค 2",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 1000,
+    props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture429.PNG",
+    imageAlt: "ยาสีฟันสมุนไพรกู๊ดดแกร์นิค 2"
+  },
+  {
+    code: "Picture430",
+    brand: "ยาสีฟันสมุนไพรกู๊ดดแกร์นิค พลัส",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ดูแลสุขภาพเหงือก"],
+    image: "images/Picture430.PNG",
+    imageAlt: "ยาสีฟันสมุนไพรกู๊ดดแกร์นิค พลัส"
+  },
+  {
+    code: "Picture431",
+    brand: "ยาสีฟันจอร์แดน คูล เปปเปอร์มินต์",
+    name: "เอ็กซ์เพิร์ทไวท์",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "สำหรับผู้ใหญ่",
+    fluoride: 1000,
+    props: ["ทำให้ฟันขาว", "ไม่มีสาร SLS"],
+    image: "images/Picture431.PNG",
+    imageAlt: "ยาสีฟันจอร์แดน คูล เปปเปอร์มินต์ เอ็กซ์เพิร์ทไวท์"
+  },
+  {
+    code: "Picture433",
+    brand: "ยาสีฟัน CURAPROX",
+    name: "enzycal 950",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 950,
+    props: ["ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
+    image: "images/Picture433.PNG",
+    imageAlt: "ยาสีฟัน CURAPROX enzycal 950"
+  },
+  {
+    code: "Picture436",
+    brand: "ยาสีฟัน CURAPROX",
+    name: "Be You – Apple",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 950,
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
+    image: "images/Picture436.PNG",
+    imageAlt: "ยาสีฟัน CURAPROX Be You – Apple"
+  },
+  {
+    code: "Picture437",
+    brand: "ยาสีฟัน CURAPROX",
+    name: "Be You – Grapefruit",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 950,
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
+    image: "images/Picture437.PNG",
+    imageAlt: "ยาสีฟัน CURAPROX Be You – Grapefruit"
+  },
+  {
+    code: "Picture438",
+    brand: "ยาสีฟัน CURAPROX",
+    name: "Be You – Peach",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 950,
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
+    image: "images/Picture438.PNG",
+    imageAlt: "ยาสีฟัน CURAPROX Be You – Peach"
+  },
+  {
+    code: "Picture439",
+    brand: "ยาสีฟัน CURAPROX",
+    name: "Be You – Gin Tonic",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 950,
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
+    image: "images/Picture439.PNG",
+    imageAlt: "ยาสีฟัน CURAPROX Be You – Gin Tonic"
+  },
+  {
+    code: "Picture440",
+    brand: "ยาสีฟัน CURAPROX",
+    name: "Be You – Blackberry",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 950,
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
+    image: "images/Picture440.PNG",
+    imageAlt: "ยาสีฟัน CURAPROX Be You – Blackberry"
+  },
+  {
+    code: "Picture441",
+    brand: "ยาสีฟัน CURAPROX",
+    name: "Be You – Watermelon",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 950,
+    props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
+    image: "images/Picture441.PNG",
+    imageAlt: "ยาสีฟัน CURAPROX Be You – Watermelon"
+  },
+  {
+    code: "Picture442",
+    brand: "ยาสีฟัน CURAPROX",
+    name: "Black is white",
+    type: "ยาสีฟันผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: 950,
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
+    image: "images/Picture442.PNG",
+    imageAlt: "ยาสีฟัน CURAPROX Black is white"
+  },
+  {
+    code: "Picture447",
+    brand: "ยาสีฟัน Ko Rich",
+    name: "Premium Herbal",
+    type: "ยาสีฟันสมุนไพรผสมฟลูออไรด์",
+    age: "ไม่ระบุ",
+    fluoride: null,
+    fluorideLabel: "มี (ไม่ระบุ)",
+    props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ลดอาการเสียวฟัน"],
+    image: "images/Picture447.PNG",
+    imageAlt: "ยาสีฟัน Ko Rich Premium Herbal"
   }
-
 ];
