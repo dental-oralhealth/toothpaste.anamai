@@ -6,7 +6,7 @@
 //        fluoride (ตัวเลข ppm | null = "มี (ไม่ระบุ)" | 0 = "ไม่มี"),
 //        fluorideLabel (ข้อความแสดงผล ถ้าไม่ใช่ "<ตัวเลข> ppm" เช่น "≤ 500 ppm"),
 //        props, image, imageAlt
-// รูปใหม่: images/<code>.PNG  (ตัวพิมพ์ใหญ่ .PNG ตรงกับชื่อไฟล์ใน GitHub)
+// รูปใหม่: images/<code>.png  (ตัวพิมพ์เล็ก .png ตรงกับชื่อไฟล์ใน GitHub)
 // ================================================================
 
 const PRODUCTS = [
@@ -820,7 +820,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture1.PNG",
+    image: "images/Picture1.png",
     imageAlt: "ยาสีฟันคอลเกต บาร์บี้และแบทแมน"
   },
   {
@@ -831,7 +831,7 @@ const PRODUCTS = [
     age: "2 ปีขึ้นไป",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture3.PNG",
+    image: "images/Picture3.png",
     imageAlt: "ยาสีฟันคอลเกต มินเนี่ยน กลิ่นสตอเบอรี่"
   },
   {
@@ -842,7 +842,7 @@ const PRODUCTS = [
     age: "6 ปีขึ้นไป",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture4.PNG",
+    image: "images/Picture4.png",
     imageAlt: "ยาสีฟันคอลเกต มินเนี่ยน กลิ่นมายด์มิ้นท์"
   },
   {
@@ -854,7 +854,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture5.PNG",
+    image: "images/Picture5.png",
     imageAlt: "ยาสีฟันคอลเกต เกลือ ถ่านชาร์โคล"
   },
   {
@@ -866,7 +866,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture6.PNG",
+    image: "images/Picture6.png",
     imageAlt: "ยาสีฟันคอลเกต เกลือ สมุนไพร"
   },
   {
@@ -877,7 +877,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture7.PNG",
+    image: "images/Picture7.png",
     imageAlt: "ยาสีฟันคอลเกต เกลือหิมาลายัน"
   },
   {
@@ -889,7 +889,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture8.PNG",
+    image: "images/Picture8.png",
     imageAlt: "ยาสีฟันคอลเกต เกลือ เอ๊กซ์ตร้า เฟรช"
   },
   {
@@ -901,7 +901,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture9.PNG",
+    image: "images/Picture9.png",
     imageAlt: "ยาสีฟันคอลเกต เกลือ ไวท์เทนนิ่ง"
   },
   {
@@ -913,7 +913,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture13.PNG",
+    image: "images/Picture13.png",
     imageAlt: "ยาสีฟันคอลเกต แมกซ์เฟรช สูตรมินท์ เย็นซ่า"
   },
   {
@@ -925,7 +925,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture14.PNG",
+    image: "images/Picture14.png",
     imageAlt: "ยาสีฟันคอลเกต แมกซ์เฟรช สูตรเปเปอร์มินท์ ไอซ์"
   },
   {
@@ -937,7 +937,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ทำให้ฟันขาว"],
-    image: "images/Picture15.PNG",
+    image: "images/Picture15.png",
     imageAlt: "ยาสีฟันคอลเกต เซนซิทีฟ โปรรีลีฟ ไวท์เทนนิ่ง"
   },
   {
@@ -949,7 +949,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน"],
-    image: "images/Picture16.PNG",
+    image: "images/Picture16.png",
     imageAlt: "ยาสีฟันคอลเกต เซนซิทีฟ โปรรีลีฟ ออริจินัล"
   },
   {
@@ -961,7 +961,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture17.PNG",
+    image: "images/Picture17.png",
     imageAlt: "ยาสีฟันคอลเกต เซนซิทีฟ โปรรีลีฟ คอมพลีท โปรเทคชั่น"
   },
   {
@@ -973,7 +973,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture18.PNG",
+    image: "images/Picture18.png",
     imageAlt: "ยาสีฟันคอลเกต เนเชอร์รัลส์ ปัญจเวท"
   },
   {
@@ -985,7 +985,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย"],
-    image: "images/Picture21.PNG",
+    image: "images/Picture21.png",
     imageAlt: "ยาสีฟันคอลเกต สมุนไพร ดีท็อกซ์ สูตรเข้มข้น รส โอเรียนทัล มิ้นท์"
   },
   {
@@ -997,7 +997,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย"],
-    image: "images/Picture22.PNG",
+    image: "images/Picture22.png",
     imageAlt: "ยาสีฟันคอลเกต สมุนไพร ดีท็อกซ์ สูตรเข้มข้น รสซิตรัส มิ้นท์"
   },
   {
@@ -1009,7 +1009,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture25.PNG",
+    image: "images/Picture25.png",
     imageAlt: "ยาสีฟันคอลเกต ริ้วใสเย็นสดชื่น"
   },
   {
@@ -1021,7 +1021,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ดูแลสุขภาพเหงือก"],
-    image: "images/Picture26.PNG",
+    image: "images/Picture26.png",
     imageAlt: "ยาสีฟันคอลเกต ชาร์โคล คลีน"
   },
   {
@@ -1033,7 +1033,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture28.PNG",
+    image: "images/Picture28.png",
     imageAlt: "ยาสีฟันคอลเกต อ๊อพติค ไวท์ โอทู พีช ออสแมนตัส"
   },
   {
@@ -1045,7 +1045,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture29.PNG",
+    image: "images/Picture29.png",
     imageAlt: "ยาสีฟันคอลเกต อ๊อพติค ไวท์ โอทู อะโรมาติก เมนทอล"
   },
   {
@@ -1057,7 +1057,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture30.PNG",
+    image: "images/Picture30.png",
     imageAlt: "ยาสีฟันคอลเกต แอดวานส์ ไวท์เทนนิ่ง"
   },
   {
@@ -1069,7 +1069,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture32.PNG",
+    image: "images/Picture32.png",
     imageAlt: "ยาสีฟันคอลเกต อ๊อพติค ไวท์ โวลคานิค มิเนอรัล"
   },
   {
@@ -1081,7 +1081,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture33.PNG",
+    image: "images/Picture33.png",
     imageAlt: "ยาสีฟันคอลเกต อ๊อพติค ไวท์ เอ็กซ์โฟลิเอตติ้ง มิเนอรัล"
   },
   {
@@ -1093,7 +1093,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture34.PNG",
+    image: "images/Picture34.png",
     imageAlt: "ยาสีฟันคอลเกต อ๊อพติค ไวท์ เอนไซม์ พลัส มิเนอรัล"
   },
   {
@@ -1105,7 +1105,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture35.PNG",
+    image: "images/Picture35.png",
     imageAlt: "ยาสีฟันคอลเกต อ๊อพติค ไวท์ เพอร์เพิล"
   },
   {
@@ -1117,7 +1117,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture41.PNG",
+    image: "images/Picture41.png",
     imageAlt: "ยาสีฟันคอลเกต โททอล พลัค รีลีส"
   },
   {
@@ -1129,7 +1129,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture43.PNG",
+    image: "images/Picture43.png",
     imageAlt: "ยาสีฟันใกล้ชิด ดีพ แอคชั่น กลิ่นเมนทอลเฟรช"
   },
   {
@@ -1141,7 +1141,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture45.PNG",
+    image: "images/Picture45.png",
     imageAlt: "ยาสีฟันใกล้ชิด ไวท์นาว"
   },
   {
@@ -1152,7 +1152,7 @@ const PRODUCTS = [
     age: "สำหรับช่วงฟันน้ำนม",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture49.PNG",
+    image: "images/Picture49.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล เกิร์ล รสสตรอเบอร์รี่ มิ้ลค์ ทีธ"
   },
   {
@@ -1163,7 +1163,7 @@ const PRODUCTS = [
     age: "2-6 ปี",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture50.PNG",
+    image: "images/Picture50.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล เดลิ ฟรุ๊ตตี้ มิ้ลค์ ทีธ"
   },
   {
@@ -1174,7 +1174,7 @@ const PRODUCTS = [
     age: "6-9 ปี",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture51.PNG",
+    image: "images/Picture51.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล เกิร์ล รสสตรอเบอร์รี่ บิ๊กทีธ"
   },
   {
@@ -1185,7 +1185,7 @@ const PRODUCTS = [
     age: "2-6 ปี",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture52.PNG",
+    image: "images/Picture52.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล บอย 2-6 ปี เรด รสสตรอเบอร์รี่"
   },
   {
@@ -1196,7 +1196,7 @@ const PRODUCTS = [
     age: "2-6 ปี",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture53.PNG",
+    image: "images/Picture53.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล บอย 2-6 ปี ออเร้นจ์ รสส้ม"
   },
   {
@@ -1207,7 +1207,7 @@ const PRODUCTS = [
     age: "6 ปีขึ้นไป",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture54.PNG",
+    image: "images/Picture54.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล บอย 6 ปี+ เรด รสสตรอเบอร์รี่"
   },
   {
@@ -1218,7 +1218,7 @@ const PRODUCTS = [
     age: "2-6 ปี",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture55.PNG",
+    image: "images/Picture55.png",
     imageAlt: "ยาสีฟันฟลูโอคารีล คิดส์ กลิ่นสตรอเบอร์รี่"
   },
   {
@@ -1230,7 +1230,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย"],
-    image: "images/Picture63.PNG",
+    image: "images/Picture63.png",
     imageAlt: "ยาสีฟันดาร์ลี่ จอลลี่ จูเนียร์ คิดส์ (วนิลา)"
   },
   {
@@ -1242,7 +1242,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย"],
-    image: "images/Picture64.PNG",
+    image: "images/Picture64.png",
     imageAlt: "ยาสีฟันดาร์ลี่ จอลลี่ จูเนียร์ คิดส์ (รสสตรอว์เบอร์รี่)"
   },
   {
@@ -1254,7 +1254,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย"],
-    image: "images/Picture65.PNG",
+    image: "images/Picture65.png",
     imageAlt: "ยาสีฟันดาร์ลี่ จอลลี่ จูเนียร์ คิดส์ (รสสตรอว์เบอร์รี่)"
   },
   {
@@ -1266,7 +1266,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture66.PNG",
+    image: "images/Picture66.png",
     imageAlt: "ยาสีฟันดาร์ลี่ ดับเบิ้ล แอ็คชั่น"
   },
   {
@@ -1278,7 +1278,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture67.PNG",
+    image: "images/Picture67.png",
     imageAlt: "ยาสีฟันดาร์ลี่ ดับเบิ้ล แอ็คชั่น เอนนาเมล โพรเทค"
   },
   {
@@ -1290,7 +1290,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture68.PNG",
+    image: "images/Picture68.png",
     imageAlt: "ยาสีฟันดาร์ลี่ ดับเบิ้ล แอ็คชั่นมัลติแคร์"
   },
   {
@@ -1302,7 +1302,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
-    image: "images/Picture69.PNG",
+    image: "images/Picture69.png",
     imageAlt: "ยาสีฟันดาร์ลี่ ดับเบิ้ล แอ็คชั่น เฟรชโพรเทค"
   },
   {
@@ -1314,7 +1314,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture70.PNG",
+    image: "images/Picture70.png",
     imageAlt: "ยาสีฟันดาร์ลี่ เกลือ สมุนไพรโพรเทค"
   },
   {
@@ -1326,7 +1326,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture71.PNG",
+    image: "images/Picture71.png",
     imageAlt: "ยาสีฟันดาร์ลี่ เกลือ เฟรช"
   },
   {
@@ -1338,7 +1338,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture72.PNG",
+    image: "images/Picture72.png",
     imageAlt: "ยาสีฟันดาร์ลี่ เกลือ ถ่านชาร์โคลไวท์เทนนิ่ง"
   },
   {
@@ -1350,7 +1350,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture73.PNG",
+    image: "images/Picture73.png",
     imageAlt: "ยาสีฟันดาร์ลี่ ทีแคร์ กรีน ที"
   },
   {
@@ -1362,7 +1362,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture74.PNG",
+    image: "images/Picture74.png",
     imageAlt: "ยาสีฟันดาร์ลี่ ทีแคร์ กรีน ที มินต์"
   },
   {
@@ -1374,7 +1374,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture75.PNG",
+    image: "images/Picture75.png",
     imageAlt: "ยาสีฟันดาร์ลี่ ออลล์ ชาย ไวท์ เอนไซม์ (เฟรช มินต์)"
   },
   {
@@ -1386,7 +1386,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture76.PNG",
+    image: "images/Picture76.png",
     imageAlt: "ยาสีฟันดาร์ลี่ ออลล์ ชาย ไวท์ เอนไซม์ (ฟลอรัล เฟรช)"
   },
   {
@@ -1398,7 +1398,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture77.PNG",
+    image: "images/Picture77.png",
     imageAlt: "ยาสีฟันดาร์ลี่ เฟรช แอนด์ ไบรท์"
   },
   {
@@ -1410,7 +1410,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture78.PNG",
+    image: "images/Picture78.png",
     imageAlt: "ยาสีฟันดาร์ลี่ ออลล์ ชายนี่ไวท์ ชาร์โคล คลีน"
   },
   {
@@ -1422,7 +1422,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture79.PNG",
+    image: "images/Picture79.png",
     imageAlt: "ยาสีฟันดาร์ลี่ ออลล์ ชายนี่ ไวท์ เลมอน มินต์"
   },
   {
@@ -1434,7 +1434,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture80.PNG",
+    image: "images/Picture80.png",
     imageAlt: "ยาสีฟันดาร์ลี่ ออลล์ ชายนี่ ไวท์ เบคกิ้ง โซดา-อโล เฟรช"
   },
   {
@@ -1446,7 +1446,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture81.PNG",
+    image: "images/Picture81.png",
     imageAlt: "ยาสีฟันดาร์ลี่ เอ็กซ์เปิร์ต ไวท์"
   },
   {
@@ -1458,7 +1458,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย"],
-    image: "images/Picture82.PNG",
+    image: "images/Picture82.png",
     imageAlt: "ยาสีฟันดาร์ลี่ เอ็กซ์เปิร์ต เฟรช"
   },
   {
@@ -1470,7 +1470,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย"],
-    image: "images/Picture87.PNG",
+    image: "images/Picture87.png",
     imageAlt: "ยาสีฟันซิสเท็มมา Advanced OD"
   },
   {
@@ -1482,7 +1482,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture88.PNG",
+    image: "images/Picture88.png",
     imageAlt: "ยาสีฟันออรัลเมด ออรัลเมดคิด ผสมสมุนไพรสกัด (กลิ่นส้ม)"
   },
   {
@@ -1494,7 +1494,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture89.PNG",
+    image: "images/Picture89.png",
     imageAlt: "ยาสีฟันออรัลเมด ออรัลเมดคิด ผสมสมุนไพรสกัด (กลิ่นสตรอเบอร์รี่)"
   },
   {
@@ -1506,7 +1506,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture90.PNG",
+    image: "images/Picture90.png",
     imageAlt: "ยาสีฟันออรัลเมด ออรัลเมดคิด ผสมสมุนไพรสกัด (กลิ่นโคล่า)"
   },
   {
@@ -1518,7 +1518,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture91.PNG",
+    image: "images/Picture91.png",
     imageAlt: "ยาสีฟันออรัลเมด Platinum"
   },
   {
@@ -1530,7 +1530,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
-    image: "images/Picture92.PNG",
+    image: "images/Picture92.png",
     imageAlt: "ยาสีฟันออรัลเมด Q10"
   },
   {
@@ -1541,7 +1541,7 @@ const PRODUCTS = [
     age: "0.5-12 ปี",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture93.PNG",
+    image: "images/Picture93.png",
     imageAlt: "ยาสีฟันโคโดโม ชนิดเจล กลิ่นสตรอเบอร์รี่"
   },
   {
@@ -1552,7 +1552,7 @@ const PRODUCTS = [
     age: "0.5-12 ปี",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture94.PNG",
+    image: "images/Picture94.png",
     imageAlt: "ยาสีฟันโคโดโม ชนิดเจล กลิ่นบับเบิ้ลฟรุ๊ต"
   },
   {
@@ -1563,7 +1563,7 @@ const PRODUCTS = [
     age: "0.5-12 ปี",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture95.PNG",
+    image: "images/Picture95.png",
     imageAlt: "ยาสีฟันโคโดโม ชนิดเจล กลิ่นส้ม"
   },
   {
@@ -1574,7 +1574,7 @@ const PRODUCTS = [
     age: "0.5-12 ปี",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture96.PNG",
+    image: "images/Picture96.png",
     imageAlt: "ยาสีฟันโคโดโม ชนิดครีม กลิ่นองุ่น"
   },
   {
@@ -1585,7 +1585,7 @@ const PRODUCTS = [
     age: "0.5-12 ปี",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture97.PNG",
+    image: "images/Picture97.png",
     imageAlt: "ยาสีฟันโคโดโม ชนิดครีม กลิ่นสตรอเบอร์รี่"
   },
   {
@@ -1596,7 +1596,7 @@ const PRODUCTS = [
     age: "0.5-12 ปี",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture98.PNG",
+    image: "images/Picture98.png",
     imageAlt: "ยาสีฟันโคโดโม ชนิดครีม กลิ่นส้ม"
   },
   {
@@ -1607,7 +1607,7 @@ const PRODUCTS = [
     age: "6 ปีขึ้นไป",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture99.PNG",
+    image: "images/Picture99.png",
     imageAlt: "ยาสีฟันโคโดโม ซูเปอร์การ์ด (รสฟรุ๊ตตี้ คูลมินต์)"
   },
   {
@@ -1618,7 +1618,7 @@ const PRODUCTS = [
     age: "6 ปีขึ้นไป",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture100.PNG",
+    image: "images/Picture100.png",
     imageAlt: "ยาสีฟันโคโดโม ซูเปอร์การ์ด (รสสตรอเบอร์รี่ เฟรช มินต์)"
   },
   {
@@ -1629,7 +1629,7 @@ const PRODUCTS = [
     age: "0.5 ปีขึ้นไป",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
-    image: "images/Picture101.PNG",
+    image: "images/Picture101.png",
     imageAlt: "ยาสีฟันโคโดโม ออร์แกนิค"
   },
   {
@@ -1641,7 +1641,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture102.PNG",
+    image: "images/Picture102.png",
     imageAlt: "ยาสีฟันเซ็นท์แอนดรูว์ ยาสีฟันเด็กโดราเอม่อน"
   },
   {
@@ -1653,7 +1653,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
-    image: "images/Picture104.PNG",
+    image: "images/Picture104.png",
     imageAlt: "ยาสีฟันพาโรดอนแทกซ์ เอ็กซ์ตร้า เฟรช"
   },
   {
@@ -1664,7 +1664,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
-    image: "images/Picture105.PNG",
+    image: "images/Picture105.png",
     imageAlt: "ยาสีฟันพาโรดอนแทกซ์ เฮอร์บัล​ เฟรช"
   },
   {
@@ -1676,7 +1676,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
-    image: "images/Picture106.PNG",
+    image: "images/Picture106.png",
     imageAlt: "ยาสีฟันพาโรดอนแทกซ์ เดลี่ ไวท์เทนนิ่ง"
   },
   {
@@ -1688,7 +1688,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
-    image: "images/Picture107.PNG",
+    image: "images/Picture107.png",
     imageAlt: "ยาสีฟันพาโรดอนแทกซ์ โพรเทคท์"
   },
   {
@@ -1700,7 +1700,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture110.PNG",
+    image: "images/Picture110.png",
     imageAlt: "ยาสีฟันซอลส์ ออริจินัล"
   },
   {
@@ -1712,7 +1712,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture111.PNG",
+    image: "images/Picture111.png",
     imageAlt: "ยาสีฟันซอลส์ เฟรช แจเปนนิส มินต์"
   },
   {
@@ -1724,7 +1724,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture112.PNG",
+    image: "images/Picture112.png",
     imageAlt: "ยาสีฟันซอลส์ เฮอร์เบิล แบมบู รีลีฟ"
   },
   {
@@ -1736,7 +1736,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture113.PNG",
+    image: "images/Picture113.png",
     imageAlt: "ยาสีฟันซอลส์ ตรีผลา"
   },
   {
@@ -1748,7 +1748,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture114.PNG",
+    image: "images/Picture114.png",
     imageAlt: "ยาสีฟันซอลส์ เฮอร์เบิล พิงค์ซอลท์"
   },
   {
@@ -1760,7 +1760,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture115.PNG",
+    image: "images/Picture115.png",
     imageAlt: "ยาสีฟันซอลส์ อินเท็นซีฟ กัมแคร์"
   },
   {
@@ -1772,7 +1772,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture119.PNG",
+    image: "images/Picture119.png",
     imageAlt: "ยาสีฟันเซ็นโซดายน์ เฟรช มินท์"
   },
   {
@@ -1784,7 +1784,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ป้องกันฟันผุ"],
-    image: "images/Picture120.PNG",
+    image: "images/Picture120.png",
     imageAlt: "ยาสีฟันเซ็นโซดายน์ เจนเทิล ไวท์เทนนิ่ง"
   },
   {
@@ -1796,7 +1796,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture121.PNG",
+    image: "images/Picture121.png",
     imageAlt: "ยาสีฟันเซ็นโซดายน์ มัลติแคร์"
   },
   {
@@ -1808,7 +1808,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture122.PNG",
+    image: "images/Picture122.png",
     imageAlt: "ยาสีฟันเซ็นโซดายน์ กัมแคร์"
   },
   {
@@ -1820,7 +1820,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ"],
-    image: "images/Picture124.PNG",
+    image: "images/Picture124.png",
     imageAlt: "ยาสีฟันเซ็นโซดายน์ รีแพร์ &โพรเทคท์"
   },
   {
@@ -1832,7 +1832,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ"],
-    image: "images/Picture125.PNG",
+    image: "images/Picture125.png",
     imageAlt: "ยาสีฟันเซ็นโซดายน์ รีแพร์ & โพรเทคท์\nเอ็กซ์ตร้า เฟรช"
   },
   {
@@ -1844,7 +1844,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ป้องกันฟันผุ"],
-    image: "images/Picture126.PNG",
+    image: "images/Picture126.png",
     imageAlt: "ยาสีฟันเซ็นโซดายน์ รีแพร์ & โพรเทคท์\nไวท์เทนนิ่ง"
   },
   {
@@ -1855,7 +1855,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture127.PNG",
+    image: "images/Picture127.png",
     imageAlt: "ยาสีฟันเซ็นโซดายน์ ดีพ คลีน"
   },
   {
@@ -1866,7 +1866,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1040,
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ"],
-    image: "images/Picture129.PNG",
+    image: "images/Picture129.png",
     imageAlt: "ยาสีฟันเซ็นโซดายน์ แรพพิด แอคชั่น"
   },
   {
@@ -1878,7 +1878,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture131.PNG",
+    image: "images/Picture131.png",
     imageAlt: "ยาสีฟันเทพไทย ผสมฟลูออไรด์ สูตรเข้มข้น รสดั้งเดิม"
   },
   {
@@ -1890,7 +1890,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture132.PNG",
+    image: "images/Picture132.png",
     imageAlt: "ยาสีฟันเทพไทย ผสมฟลูออไรด์ สูตรเข้มข้น มิกซ์ฟรุ๊ต"
   },
   {
@@ -1902,7 +1902,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture133.PNG",
+    image: "images/Picture133.png",
     imageAlt: "ยาสีฟันเทพไทย ผสมฟลูออไรด์ สูตรเข้มข้น เกลือ"
   },
   {
@@ -1914,7 +1914,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture134.PNG",
+    image: "images/Picture134.png",
     imageAlt: "ยาสีฟันเทพไทย ผสมฟลูออไรด์ สูตรเข้มข้น สเปียร์มิ้นท์"
   },
   {
@@ -1926,7 +1926,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture135.PNG",
+    image: "images/Picture135.png",
     imageAlt: "ยาสีฟันเทพไทย สูตรลดการเสียวฟัน รสดั้งเดิม"
   },
   {
@@ -1938,7 +1938,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture136.PNG",
+    image: "images/Picture136.png",
     imageAlt: "ยาสีฟันเทพไทย สูตรลดการเสียวฟัน สเปียร์มิ้นท์"
   },
   {
@@ -1949,7 +1949,7 @@ const PRODUCTS = [
     age: "2 ปีขึ้นไป",
     fluoride: 1000,
     props: ["ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ", "ไม่มีสาร SLS"],
-    image: "images/Picture137.PNG",
+    image: "images/Picture137.png",
     imageAlt: "ยาสีฟันเดนทิสเต้ ยาสีฟันแปรงแห้งสำหรับเด็ก กลิ่นสตรอว์เบอร์รี่"
   },
   {
@@ -1961,7 +1961,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture141.PNG",
+    image: "images/Picture141.png",
     imageAlt: "ยาสีฟันเดนทิสเต้ Premium Care"
   },
   {
@@ -1973,7 +1973,7 @@ const PRODUCTS = [
     fluoride: 500,
     fluorideLabel: "≤ 500 ppm",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ลดอาการเสียวฟัน", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
-    image: "images/Picture146.PNG",
+    image: "images/Picture146.png",
     imageAlt: "ยาสีฟันเดนทิสเต้ Remin Fluoride (สูตรแปรงแห้ง)"
   },
   {
@@ -1985,7 +1985,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย"],
-    image: "images/Picture147.PNG",
+    image: "images/Picture147.png",
     imageAlt: "ยาสีฟันเดนทิสเต้ Repaire"
   },
   {
@@ -1997,7 +1997,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture156.PNG",
+    image: "images/Picture156.png",
     imageAlt: "ยาสีฟันดอกบัวคู่ เอเวอร์เฟรช"
   },
   {
@@ -2009,7 +2009,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture159.PNG",
+    image: "images/Picture159.png",
     imageAlt: "ยาสีฟันดอกบัวคู่ ฟ้าทะลายโจร"
   },
   {
@@ -2020,7 +2020,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 857,
     props: ["ทำให้ฟันขาว", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ"],
-    image: "images/Picture160.PNG",
+    image: "images/Picture160.png",
     imageAlt: "ยาสีฟันสไมล์ออน ฟลูออไรด์ และว่านหางจระเข้"
   },
   {
@@ -2032,7 +2032,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย"],
-    image: "images/Picture164.PNG",
+    image: "images/Picture164.png",
     imageAlt: "ยาสีฟันออรัลเฮิร์บ plus fluoride"
   },
   {
@@ -2043,7 +2043,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture167.PNG",
+    image: "images/Picture167.png",
     imageAlt: "ยาสีฟันกิฟฟารีน ผสมสมุนไพร กิฟฟี่ ฟาร์ม (สตรอเบอรี่)"
   },
   {
@@ -2054,7 +2054,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture168.PNG",
+    image: "images/Picture168.png",
     imageAlt: "ยาสีฟันกิฟฟารีน ผสมสมุนไพร กิฟฟี่ ฟาร์ม (มิ้นท์)"
   },
   {
@@ -2065,7 +2065,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture169.PNG",
+    image: "images/Picture169.png",
     imageAlt: "ยาสีฟันกิฟฟารีน ผสมสมุนไพร กิฟฟี่ ฟาร์ม (ส้ม)"
   },
   {
@@ -2076,7 +2076,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1050,
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture170.PNG",
+    image: "images/Picture170.png",
     imageAlt: "ยาสีฟันกิฟฟารีน BIO HERBAL"
   },
   {
@@ -2088,7 +2088,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture173.PNG",
+    image: "images/Picture173.png",
     imageAlt: "ยาสีฟันกิฟฟารีน BIO HERBAL DENTE whitening"
   },
   {
@@ -2100,7 +2100,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture174.PNG",
+    image: "images/Picture174.png",
     imageAlt: "ยาสีฟันกิฟฟารีน BIOTECH"
   },
   {
@@ -2111,7 +2111,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1042,
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture175.PNG",
+    image: "images/Picture175.png",
     imageAlt: "ยาสีฟันกิฟฟารีน HERBAL FRESH ORAL CARE"
   },
   {
@@ -2122,7 +2122,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture176.PNG",
+    image: "images/Picture176.png",
     imageAlt: "ยาสีฟันกิฟฟารีน BAMBOO CHARCOAL SENSITIVE CARE"
   },
   {
@@ -2134,7 +2134,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
-    image: "images/Picture179.PNG",
+    image: "images/Picture179.png",
     imageAlt: "ยาสีฟันกิฟฟารีน BIO HERBAL PREMIUM WHITENING"
   },
   {
@@ -2146,7 +2146,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture181.PNG",
+    image: "images/Picture181.png",
     imageAlt: "ยาสีฟันแอมเวย์ Glister multi-action fluoride (รสมิ้นท์)"
   },
   {
@@ -2158,7 +2158,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture182.PNG",
+    image: "images/Picture182.png",
     imageAlt: "ยาสีฟันแอมเวย์ Glister multi-action white tea (รสชาขาว)"
   },
   {
@@ -2170,7 +2170,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
-    image: "images/Picture183.PNG",
+    image: "images/Picture183.png",
     imageAlt: "ยาสีฟันแอมเวย์ Glister multi-action herbal"
   },
   {
@@ -2182,7 +2182,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture184.PNG",
+    image: "images/Picture184.png",
     imageAlt: "ยาสีฟันแอมเวย์ Glister multi-action fluoride (plant-based รสมิ้นท์)"
   },
   {
@@ -2194,7 +2194,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
-    image: "images/Picture185.PNG",
+    image: "images/Picture185.png",
     imageAlt: "ยาสีฟันแอมเวย์ Glister multi-action herbal (plant-based)"
   },
   {
@@ -2205,7 +2205,7 @@ const PRODUCTS = [
     age: "2-6 ปี",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture212.PNG",
+    image: "images/Picture212.png",
     imageAlt: "ยาสีฟันดีเด้นท์ kids"
   },
   {
@@ -2216,7 +2216,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture213.PNG",
+    image: "images/Picture213.png",
     imageAlt: "ยาสีฟันดีเด้นท์"
   },
   {
@@ -2227,7 +2227,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ไม่ระบุ"],
-    image: "images/Picture214.PNG",
+    image: "images/Picture214.png",
     imageAlt: "ยาสีฟันเดนทัลสวิต"
   },
   {
@@ -2238,7 +2238,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก", "ป้องกันฟันผุ", "ไม่มีสาร SLS"],
-    image: "images/Picture223.PNG",
+    image: "images/Picture223.png",
     imageAlt: "ยาสีฟันด็อกเตอร์พงศ์ INT-100 WAKE ME"
   },
   {
@@ -2249,7 +2249,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
-    image: "images/Picture224.PNG",
+    image: "images/Picture224.png",
     imageAlt: "ยาสีฟันจุฬาเฮิร์บ"
   },
   {
@@ -2260,7 +2260,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1100,
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture228.PNG",
+    image: "images/Picture228.png",
     imageAlt: "ยาสีฟันออรัลบี 3D White Luxe Fresh Breath"
   },
   {
@@ -2271,7 +2271,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1100,
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture229.PNG",
+    image: "images/Picture229.png",
     imageAlt: "ยาสีฟันออรัลบี 3D White Luxe Glamorous White"
   },
   {
@@ -2282,7 +2282,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1100,
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture230.PNG",
+    image: "images/Picture230.png",
     imageAlt: "ยาสีฟันออรัลบี 3D White Luxe Diamond strong"
   },
   {
@@ -2293,7 +2293,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1100,
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture234.PNG",
+    image: "images/Picture234.png",
     imageAlt: "ยาสีฟันออรัลบี 3D White Fast White (Cooling mint)"
   },
   {
@@ -2304,7 +2304,7 @@ const PRODUCTS = [
     age: "3 ปีขึ้นไป",
     fluoride: 500,
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture236.PNG",
+    image: "images/Picture236.png",
     imageAlt: "ยาสีฟันออรัลบี Stage Berry Bubble"
   },
   {
@@ -2314,7 +2314,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture239.PNG",
+    image: "images/Picture239.png",
     imageAlt: "ยาสีฟันสุข สกิน เฮิร์บ"
   },
   {
@@ -2325,7 +2325,7 @@ const PRODUCTS = [
     age: "16 ปีขึ้นไป",
     fluoride: 1000,
     props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ไม่มีสาร SLS"],
-    image: "images/Picture241.PNG",
+    image: "images/Picture241.png",
     imageAlt: "ยาสีฟันสแปลท Professional White Plus"
   },
   {
@@ -2336,7 +2336,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย"],
-    image: "images/Picture262.PNG",
+    image: "images/Picture262.png",
     imageAlt: "ยาสีฟันทีเฟรช"
   },
   {
@@ -2347,7 +2347,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture263.PNG",
+    image: "images/Picture263.png",
     imageAlt: "ยาสีฟันทรีเฮิร์บ"
   },
   {
@@ -2358,7 +2358,7 @@ const PRODUCTS = [
     age: "6 เดือนขึ้นไป",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ", "ไม่มีสาร SLS"],
-    image: "images/Picture264.PNG",
+    image: "images/Picture264.png",
     imageAlt: "ยาสีฟันวอนเดอร์สมาย Kids"
   },
   {
@@ -2370,7 +2370,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture266.PNG",
+    image: "images/Picture266.png",
     imageAlt: "ยาสีฟันยู Advanced Probiotic & PINE NEEDLE"
   },
   {
@@ -2381,7 +2381,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture272.PNG",
+    image: "images/Picture272.png",
     imageAlt: "ยาสีฟันมีเดียน เดนทัล ไอคิว 93% Tartar Care Original"
   },
   {
@@ -2392,7 +2392,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture273.PNG",
+    image: "images/Picture273.png",
     imageAlt: "ยาสีฟันมีเดียน เดนทัล ไอคิว 93% Tartar Care White"
   },
   {
@@ -2403,7 +2403,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture274.PNG",
+    image: "images/Picture274.png",
     imageAlt: "ยาสีฟันมีเดียน เดนทัล ไอคิว 93% Tartar Care Max Fresh"
   },
   {
@@ -2414,7 +2414,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture275.PNG",
+    image: "images/Picture275.png",
     imageAlt: "ยาสีฟันมีเดียน เดนทัล ไอคิว 93% Tartar Care Gum Protection"
   },
   {
@@ -2425,7 +2425,7 @@ const PRODUCTS = [
     age: "1.5 ปีขึ้นไป",
     fluoride: 500,
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture279.PNG",
+    image: "images/Picture279.png",
     imageAlt: "ยาสีฟันด็อกเตอร์เร Peach-Mint (Kids)"
   },
   {
@@ -2436,7 +2436,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture280.PNG",
+    image: "images/Picture280.png",
     imageAlt: "ยาสีฟันด็อกเตอร์เร Natural-Mint"
   },
   {
@@ -2447,7 +2447,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ทำให้ฟันขาว", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture281.PNG",
+    image: "images/Picture281.png",
     imageAlt: "ยาสีฟันด็อกเตอร์เร Citrus Mint"
   },
   {
@@ -2458,7 +2458,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture282.PNG",
+    image: "images/Picture282.png",
     imageAlt: "ยาสีฟันด็อกเตอร์เร Wintergreen Oil"
   },
   {
@@ -2469,7 +2469,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ทำให้ฟันขาว", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture283.PNG",
+    image: "images/Picture283.png",
     imageAlt: "ยาสีฟันด็อกเตอร์เร Charcoal"
   },
   {
@@ -2480,7 +2480,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ทำให้ฟันขาว", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture284.PNG",
+    image: "images/Picture284.png",
     imageAlt: "ยาสีฟันด็อกเตอร์เร Himalayan Pink Salt"
   },
   {
@@ -2492,7 +2492,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ลดอาการเสียวฟัน"],
-    image: "images/Picture289.PNG",
+    image: "images/Picture289.png",
     imageAlt: "ยาสีฟันเดนติคอน Q10 total care"
   },
   {
@@ -2504,7 +2504,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture290.PNG",
+    image: "images/Picture290.png",
     imageAlt: "ยาสีฟันเดนติคอน Q10 Plus Bamboo Salt"
   },
   {
@@ -2516,7 +2516,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย"],
-    image: "images/Picture301.PNG",
+    image: "images/Picture301.png",
     imageAlt: "ยาสีฟันบายโภคา สูตรเพิ่มฟลูออไรด์"
   },
   {
@@ -2526,7 +2526,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture302.PNG",
+    image: "images/Picture302.png",
     imageAlt: "ยาสีฟันไพโอดอนทิล"
   },
   {
@@ -2538,7 +2538,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture309.PNG",
+    image: "images/Picture309.png",
     imageAlt: "ยาสีฟันมาวิส Cinnamon Mint"
   },
   {
@@ -2550,7 +2550,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture310.PNG",
+    image: "images/Picture310.png",
     imageAlt: "ยาสีฟันมาวิส Aquatic Mint"
   },
   {
@@ -2562,7 +2562,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture311.PNG",
+    image: "images/Picture311.png",
     imageAlt: "ยาสีฟันมาวิส Ginger Mint"
   },
   {
@@ -2574,7 +2574,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture312.PNG",
+    image: "images/Picture312.png",
     imageAlt: "ยาสีฟันมาวิส Classic Strong Mint"
   },
   {
@@ -2586,7 +2586,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture313.PNG",
+    image: "images/Picture313.png",
     imageAlt: "ยาสีฟันมาวิส Jasmin Mint"
   },
   {
@@ -2598,7 +2598,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture314.PNG",
+    image: "images/Picture314.png",
     imageAlt: "ยาสีฟันมาวิส Whitening Mint"
   },
   {
@@ -2610,7 +2610,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture315.PNG",
+    image: "images/Picture315.png",
     imageAlt: "ยาสีฟันมาวิส Amarelli Licorice"
   },
   {
@@ -2622,7 +2622,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ดูแลสุขภาพเหงือก"],
-    image: "images/Picture316.PNG",
+    image: "images/Picture316.png",
     imageAlt: "ยาสีฟันมาวิส Sensitive Gums Gentle Mint"
   },
   {
@@ -2634,7 +2634,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture317.PNG",
+    image: "images/Picture317.png",
     imageAlt: "ยาสีฟันมาวิส Smokers Whitening Mint"
   },
   {
@@ -2646,7 +2646,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture318.PNG",
+    image: "images/Picture318.png",
     imageAlt: "ยาสีฟันณัฐฐิญา แบบหลอด (ครีม)"
   },
   {
@@ -2658,7 +2658,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
-    image: "images/Picture321.PNG",
+    image: "images/Picture321.png",
     imageAlt: "ยาสีฟันสกินแลป Premium Fesh Smile"
   },
   {
@@ -2670,7 +2670,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
-    image: "images/Picture322.PNG",
+    image: "images/Picture322.png",
     imageAlt: "ยาสีฟันสกินแลป Mouthwash-infused"
   },
   {
@@ -2682,7 +2682,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
-    image: "images/Picture323.PNG",
+    image: "images/Picture323.png",
     imageAlt: "ยาสีฟันสกินแลป Organic Premium Herbs"
   },
   {
@@ -2694,7 +2694,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture326.PNG",
+    image: "images/Picture326.png",
     imageAlt: "ยาสีฟันโอราทู มี Natural Mint"
   },
   {
@@ -2706,7 +2706,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture327.PNG",
+    image: "images/Picture327.png",
     imageAlt: "ยาสีฟันโอราทู มี Peach Leaf Mint"
   },
   {
@@ -2718,7 +2718,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture328.PNG",
+    image: "images/Picture328.png",
     imageAlt: "ยาสีฟันโอราทู มี Apple & Rose Mint"
   },
   {
@@ -2730,7 +2730,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture329.PNG",
+    image: "images/Picture329.png",
     imageAlt: "ยาสีฟันโอราทู มี Floral White Tea"
   },
   {
@@ -2742,7 +2742,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture330.PNG",
+    image: "images/Picture330.png",
     imageAlt: "ยาสีฟันโอราทู มี Aroma Sparkling Citrus Mint"
   },
   {
@@ -2754,7 +2754,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture331.PNG",
+    image: "images/Picture331.png",
     imageAlt: "ยาสีฟันโอราทู มี Aroma Dreamy Lavander Mint"
   },
   {
@@ -2766,7 +2766,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture332.PNG",
+    image: "images/Picture332.png",
     imageAlt: "ยาสีฟันโอราทู มี Aroma Active Berry Mint"
   },
   {
@@ -2778,7 +2778,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว"],
-    image: "images/Picture333.PNG",
+    image: "images/Picture333.png",
     imageAlt: "ยาสีฟันโอราทู มี Stain Clear"
   },
   {
@@ -2790,7 +2790,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture336.PNG",
+    image: "images/Picture336.png",
     imageAlt: "ยาสีฟันโอราทู พรีเมี่ยม Stain Clear (Mint)"
   },
   {
@@ -2802,7 +2802,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture337.PNG",
+    image: "images/Picture337.png",
     imageAlt: "ยาสีฟันโอราทู พรีเมี่ยม Stain Clear (Aromatic)"
   },
   {
@@ -2814,7 +2814,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture338.PNG",
+    image: "images/Picture338.png",
     imageAlt: "ยาสีฟันโอราทู Stripe Paste MH"
   },
   {
@@ -2826,7 +2826,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture356.PNG",
+    image: "images/Picture356.png",
     imageAlt: "ยาสีฟันอภัยภูเบศร สมุนไพรกระชาย สูตรโทเทิลแคร์"
   },
   {
@@ -2838,7 +2838,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture358.PNG",
+    image: "images/Picture358.png",
     imageAlt: "ยาสีฟันอีโมฟอร์ม เอฟ สูตรป้องกันฟันผุ"
   },
   {
@@ -2849,7 +2849,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture359.PNG",
+    image: "images/Picture359.png",
     imageAlt: "ยาสีฟันแฮวอน"
   },
   {
@@ -2861,7 +2861,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture363.PNG",
+    image: "images/Picture363.png",
     imageAlt: "ยาสีฟันเวลเดนท์ Premium Thai Herb"
   },
   {
@@ -2872,7 +2872,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture367.PNG",
+    image: "images/Picture367.png",
     imageAlt: "ยาสีฟันดีพราวด์"
   },
   {
@@ -2884,7 +2884,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
-    image: "images/Picture369.PNG",
+    image: "images/Picture369.png",
     imageAlt: "ยาสีฟันออร์โธ โปร ทูธเพสท์ กลิ่นแอปเปิ้ลมิ้นต์"
   },
   {
@@ -2896,7 +2896,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
-    image: "images/Picture370.PNG",
+    image: "images/Picture370.png",
     imageAlt: "ยาสีฟันออร์โธ โปร ทูธเพสท์ กลิ่นองุ่นโซดา (เจล)"
   },
   {
@@ -2907,7 +2907,7 @@ const PRODUCTS = [
     age: "1 ปีขึ้นไป",
     fluoride: 500,
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture376.PNG",
+    image: "images/Picture376.png",
     imageAlt: "ยาสีฟันKindee Organic Fluoride 500 ppm (Grape)"
   },
   {
@@ -2918,7 +2918,7 @@ const PRODUCTS = [
     age: "1 ปีขึ้นไป",
     fluoride: 500,
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture377.PNG",
+    image: "images/Picture377.png",
     imageAlt: "ยาสีฟันKindee Organic Fluoride 500 ppm (Strawberry)"
   },
   {
@@ -2929,7 +2929,7 @@ const PRODUCTS = [
     age: "2 ปีขึ้นไป",
     fluoride: 1000,
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture378.PNG",
+    image: "images/Picture378.png",
     imageAlt: "ยาสีฟันKindee Organic Fluoride 1000 ppm (Strawberry)"
   },
   {
@@ -2940,7 +2940,7 @@ const PRODUCTS = [
     age: "2 ปีขึ้นไป",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture379.PNG",
+    image: "images/Picture379.png",
     imageAlt: "ยาสีฟันKindee Organic Fluoride 1000 ppm (Melon) Anti Plaque"
   },
   {
@@ -2951,7 +2951,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
-    image: "images/Picture382.PNG",
+    image: "images/Picture382.png",
     imageAlt: "ยาสีฟัน DR.DENT"
   },
   {
@@ -2962,7 +2962,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture387.PNG",
+    image: "images/Picture387.png",
     imageAlt: "ยาสีฟัน โอเค เฮอเบิ้ล รส ดับเบิ้ลมินท์"
   },
   {
@@ -2973,7 +2973,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture388.PNG",
+    image: "images/Picture388.png",
     imageAlt: "ยาสีฟัน โอเค เฮอเบิ้ล รส แตงโม"
   },
   {
@@ -2984,7 +2984,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
-    image: "images/Picture390.PNG",
+    image: "images/Picture390.png",
     imageAlt: "ยาสีฟันเดนท์พลัส multi care sensitive & gum"
   },
   {
@@ -2995,7 +2995,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture393.PNG",
+    image: "images/Picture393.png",
     imageAlt: "ยาสีฟันสุภาภรณ์ แบบตลับ"
   },
   {
@@ -3005,7 +3005,7 @@ const PRODUCTS = [
     age: "1-5 ปี",
     fluoride: 500,
     props: ["ป้องกันฟันผุ", "ไม่มีสาร SLS"],
-    image: "images/Picture394.PNG",
+    image: "images/Picture394.png",
     imageAlt: "ยาสีฟันจอร์แดน step 1 กลิ่น สตรอเบอร์รี่"
   },
   {
@@ -3015,7 +3015,7 @@ const PRODUCTS = [
     age: "6-12 ปี",
     fluoride: 1000,
     props: ["ดูแลฟันแท้ที่เกิดใหม่", "ไม่มีสาร SLS"],
-    image: "images/Picture395.PNG",
+    image: "images/Picture395.png",
     imageAlt: "ยาสีฟันจอร์แดน step 2 กลิ่น กรีนแอปเปิ้ล"
   },
   {
@@ -3026,7 +3026,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก", "ไม่มีสาร SLS"],
-    image: "images/Picture397.PNG",
+    image: "images/Picture397.png",
     imageAlt: "ยาสีฟันสมุนไพรโบตัน เฮอร์เบิล เฟรช"
   },
   {
@@ -3037,7 +3037,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ลดการสะสมของแบคทีเรีย"],
-    image: "images/Picture398.PNG",
+    image: "images/Picture398.png",
     imageAlt: "ยาสีฟันทิสมา เฮิร์บ"
   },
   {
@@ -3048,7 +3048,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ดูแลสุขภาพเหงือก"],
-    image: "images/Picture401.PNG",
+    image: "images/Picture401.png",
     imageAlt: "ยาสีฟันมายบาซิน สูตร พีระมิด ซี ซอลท์"
   },
   {
@@ -3058,7 +3058,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture402.PNG",
+    image: "images/Picture402.png",
     imageAlt: "ยาสีฟันเดนเที่ยม"
   },
   {
@@ -3069,7 +3069,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture403.PNG",
+    image: "images/Picture403.png",
     imageAlt: "ยาสีฟันเดนต้า เดนเต้"
   },
   {
@@ -3080,7 +3080,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture405.PNG",
+    image: "images/Picture405.png",
     imageAlt: "ยาสีฟันชายนิ่ง"
   },
   {
@@ -3092,7 +3092,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ"],
-    image: "images/Picture409.PNG",
+    image: "images/Picture409.png",
     imageAlt: "ยาสีฟันสมุนไพรวีแคร์ เฟรชแคร์"
   },
   {
@@ -3104,7 +3104,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ป้องกันฟันผุ"],
-    image: "images/Picture410.PNG",
+    image: "images/Picture410.png",
     imageAlt: "ยาสีฟันสมุนไพรวีแคร์ เซนซิทีฟแคร์"
   },
   {
@@ -3115,7 +3115,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture412.PNG",
+    image: "images/Picture412.png",
     imageAlt: "ยาสีฟันสมุนไพรไกรสร ดีเฮิร์บ"
   },
   {
@@ -3126,7 +3126,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ"],
-    image: "images/Picture414.PNG",
+    image: "images/Picture414.png",
     imageAlt: "ยาสีฟันคูฬเดนท์ (CUDent) สูตรเคลือบฟัน"
   },
   {
@@ -3137,7 +3137,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture416.PNG",
+    image: "images/Picture416.png",
     imageAlt: "ยาสีฟันโพรโพลิซ เดนเต้"
   },
   {
@@ -3148,7 +3148,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture418.PNG",
+    image: "images/Picture418.png",
     imageAlt: "ยาสีฟันสมุนไพรมายช้อยส์ Pure Herbal"
   },
   {
@@ -3160,7 +3160,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ลดการสะสมของแบคทีเรีย", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture420.PNG",
+    image: "images/Picture420.png",
     imageAlt: "ยาสีฟันเฮอร์เบีย เฟรชเบรธ แอนด์ ดีท๊อกซ์"
   },
   {
@@ -3171,7 +3171,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ"],
-    image: "images/Picture423.PNG",
+    image: "images/Picture423.png",
     imageAlt: "ยาสีฟันเอ็มเดนท์ สูตรสดชื่น Softcool"
   },
   {
@@ -3182,7 +3182,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture428.PNG",
+    image: "images/Picture428.png",
     imageAlt: "ยาสีฟันสมุนไพรวิดอะเวย์ สูตรเทอร์ปีนแอนด์มิ้นต์"
   },
   {
@@ -3192,7 +3192,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 1000,
     props: ["ป้องกันฟันผุ", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture429.PNG",
+    image: "images/Picture429.png",
     imageAlt: "ยาสีฟันสมุนไพรกู๊ดดแกร์นิค 2"
   },
   {
@@ -3203,7 +3203,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ดูแลสุขภาพเหงือก"],
-    image: "images/Picture430.PNG",
+    image: "images/Picture430.png",
     imageAlt: "ยาสีฟันสมุนไพรกู๊ดดแกร์นิค พลัส"
   },
   {
@@ -3214,7 +3214,7 @@ const PRODUCTS = [
     age: "สำหรับผู้ใหญ่",
     fluoride: 1000,
     props: ["ทำให้ฟันขาว", "ไม่มีสาร SLS"],
-    image: "images/Picture431.PNG",
+    image: "images/Picture431.png",
     imageAlt: "ยาสีฟันจอร์แดน คูล เปปเปอร์มินต์ เอ็กซ์เพิร์ทไวท์"
   },
   {
@@ -3225,7 +3225,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 950,
     props: ["ป้องกันฟันผุ", "ลดอาการเสียวฟัน", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
-    image: "images/Picture433.PNG",
+    image: "images/Picture433.png",
     imageAlt: "ยาสีฟัน CURAPROX enzycal 950"
   },
   {
@@ -3236,7 +3236,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 950,
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
-    image: "images/Picture436.PNG",
+    image: "images/Picture436.png",
     imageAlt: "ยาสีฟัน CURAPROX Be You – Apple"
   },
   {
@@ -3247,7 +3247,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 950,
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
-    image: "images/Picture437.PNG",
+    image: "images/Picture437.png",
     imageAlt: "ยาสีฟัน CURAPROX Be You – Grapefruit"
   },
   {
@@ -3258,7 +3258,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 950,
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
-    image: "images/Picture438.PNG",
+    image: "images/Picture438.png",
     imageAlt: "ยาสีฟัน CURAPROX Be You – Peach"
   },
   {
@@ -3269,7 +3269,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 950,
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
-    image: "images/Picture439.PNG",
+    image: "images/Picture439.png",
     imageAlt: "ยาสีฟัน CURAPROX Be You – Gin Tonic"
   },
   {
@@ -3280,7 +3280,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 950,
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
-    image: "images/Picture440.PNG",
+    image: "images/Picture440.png",
     imageAlt: "ยาสีฟัน CURAPROX Be You – Blackberry"
   },
   {
@@ -3291,7 +3291,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 950,
     props: ["ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
-    image: "images/Picture441.PNG",
+    image: "images/Picture441.png",
     imageAlt: "ยาสีฟัน CURAPROX Be You – Watermelon"
   },
   {
@@ -3302,7 +3302,7 @@ const PRODUCTS = [
     age: "ไม่ระบุ",
     fluoride: 950,
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ไม่มีสาร SLS"],
-    image: "images/Picture442.PNG",
+    image: "images/Picture442.png",
     imageAlt: "ยาสีฟัน CURAPROX Black is white"
   },
   {
@@ -3314,7 +3314,7 @@ const PRODUCTS = [
     fluoride: null,
     fluorideLabel: "มี (ไม่ระบุ)",
     props: ["ทำให้ฟันขาว", "ป้องกันฟันผุ", "ลดการสะสมของแบคทีเรีย", "ลดอาการเสียวฟัน"],
-    image: "images/Picture447.PNG",
+    image: "images/Picture447.png",
     imageAlt: "ยาสีฟัน Ko Rich Premium Herbal"
   }
 ];
